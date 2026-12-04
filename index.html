@@ -2243,7 +2243,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   function vgap(){var g=0;try{var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
     if(sa&&innerHeight>innerWidth&&screen.height>screen.width){g=Math.round(screen.height-innerHeight);if(g<0||g>90)g=0}}catch(e){}document.documentElement.style.setProperty('--vgap',g+'px');document.documentElement.classList.toggle('gap',g>0)}
   /* iOS 26: система размывает около 40pt под статус-баром установленного приложения, отключить это со страницы нельзя — опускаем шапку ниже этой зоны */
-  try{if(navigator.standalone===true&&window.CSS&&CSS.supports&&CSS.supports('anchor-name','--a')){document.documentElement.classList.add('edge');document.documentElement.style.setProperty('--edge','34px')}}catch(e){}
+  try{if(navigator.standalone===true&&window.CSS&&CSS.supports&&CSS.supports('anchor-name','--a')){document.documentElement.classList.add('edge');document.documentElement.style.setProperty('--edge','18px')}}catch(e){}
   vgap();setTimeout(vgap,300);setTimeout(vgap,1500);addEventListener('resize',vgap);addEventListener('orientationchange',function(){setTimeout(vgap,300)});
   var themeBoot=Date.now();
   /* время суток выбрали в открытых настройках: меняем сразу, без долгого перехода, который на это время блокирует экран (иначе окно не закрыть) */
