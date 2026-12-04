@@ -493,7 +493,7 @@ html:not([data-theme=night]){--pet-rim:#efb3a0;--pet-cush:#fbe0d3;--bowl1:#ef9f7
 @media (prefers-reduced-motion: reduce){.loaf .lbody,.loaf .lear,#sceneCat.play .pleg,#sceneCat.play .tail,#sceneCat.play .pcat,.toyMouse,.toyYarn{animation:none}}
 /* миски: окошко кормления */
 .feedbox{width:100%;max-width:320px;margin:0 auto}
-.fstage{position:relative;width:100%;aspect-ratio:260/170;overflow:hidden}.fstage .fl{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}.fstage .gone{opacity:0}#feedBag{transform-origin:26.92% 27.06%}
+.fstage{position:relative;width:100%;aspect-ratio:260/170;overflow:hidden}.fstage .fl{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}.fstage .gone{opacity:0}#feedBag{transform-origin:26.92% 27.06%}#feedMunch{transform-origin:71.54% 47.6%}#feedMouth{transform-origin:71.54% 49.9%;opacity:0}
 .eating{transform-box:fill-box;transform-origin:35% 100%;animation:eat .6s ease-in-out infinite}
 @keyframes eat{50%{transform:translateY(4px) rotate(-5deg)}}
 /* зеркало: мысль на сегодня */
@@ -1869,7 +1869,10 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     function lay(id,inner,cls){return '<svg id="'+id+'" class="fl'+(cls?' '+cls:'')+'" '+VB+'><g filter="url(#pencil)">'+inner+'</g></svg>'}
     var bag=F('M52 22 L88 22 L92 68 L48 68 Z','var(--pet-rim)')+F('M52 22 L56 12 L84 12 L88 22 Z','var(--pet-cush)')+SK(pl([[52,22],[88,22],[92,68],[48,68]],true,.4,1)+pl([[52,22],[56,12],[84,12],[88,22]],false,.3,1),1.2)
       +F(elFill(70,46,11,11),'var(--pillow)')+'<path d="M63 46 q6 -5 12 0 q-6 5 -12 0 M74 46 l4 -3 v6z" fill="var(--bowl1)"/>';
-    var art='<div class="fl" id="feedCatMove"'+(fed?'':' style="transform:translateX(30%);opacity:0"')+'>'+lay('feedCatSvg','<g transform="translate(136 18) scale(.5)"><g id="feedCatIn">'+catSVG('f')+'</g></g>')+'</div>';
+    var art='<div class="fl" id="feedCatMove"'+(fed?'':' style="transform:translateX(30%);opacity:0"')+'>'+'<div class="fl" id="feedCatTilt">'+lay('feedCatSvg','<g transform="translate(136 18) scale(.5)"><g id="feedCatIn">'+catSVG('f')+'</g></g>')
+      /* мордочка отдельным слоем поверх: ею он жуёт */
+      +lay('feedMunch','<g transform="translate(136 18) scale(.5)">'+F(elFill(100,129,22,12),'var(--cat)')+F(elFill(100,129,22,12),'var(--cat-belly)','opacity=".6"')+'<path d="M96 123 L104 123 L100 128 Z" fill="#9c5a4c"/>'+K('M100 128 Q97 133 93 131 M100 128 Q103 133 107 131',1,'kc')+'</g>')
+      +lay('feedMouth','<g transform="translate(136 18) scale(.5)"><ellipse cx="100" cy="133.5" rx="5" ry="3.6" fill="var(--cat-ink)"/><ellipse cx="100" cy="135" rx="2.6" ry="1.5" fill="#9c5a4c"/></g>')+'</div></div>';
     art+=lay('feedBowlsSvg','<g id="feedBowls" class="'+(fed?'fed':'')+'" transform="translate(120 140) scale(-2 2) translate(-100 -100)">'+bowlsSVG(100,100)+'</g>');
     art+=lay('feedBag',bag,fed?'gone':'');
     art+='<svg id="kibFall" class="fl" '+VB+'></svg>';
@@ -1877,9 +1880,9 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
       if(fed)return;var alive=true,ts=[],anims=[];function later(fn,ms){ts.push(setTimeout(function(){if(alive)fn()},ms))}
       $('#feedGo').addEventListener('click',function(){var b=$('#feedGo');b.disabled=true;b.style.visibility='hidden';
         var bagL=$('#feedBag'),kf=$('#kibFall'),NS='http://www.w3.org/2000/svg',still=matchMedia('(prefers-reduced-motion: reduce)').matches,
-          cm=$('#feedCatMove'),cs=$('#feedCatSvg');
+          cm=$('#feedCatMove'),cs=$('#feedCatTilt'),mu=$('#feedMunch'),mo=$('#feedMouth');
         /* слои, которые сейчас поедут, заранее выносим в отдельные слои отрисовки */
-        [bagL,cm,cs].forEach(function(e){e.style.willChange='transform'});
+        [bagL,cm,cs,mu].forEach(function(e){e.style.willChange='transform'});
         if(bagL.animate&&!still)anims.push(bagL.animate([{transform:'rotate(0deg)',easing:'ease-in-out'},{transform:'rotate(62deg)',offset:.22,easing:'linear'},{transform:'rotate(62deg)',offset:.8,easing:'ease-in-out'},{transform:'rotate(0deg)'}],{duration:2400}));
         for(var i=0;i<16;i++)(function(i){var c=document.createElementNS(NS,'circle');c.setAttribute('r',(1.8+Math.random()*.8).toFixed(2));c.setAttribute('fill','var(--kib2)');c.setAttribute('stroke','var(--kib)');c.setAttribute('stroke-width','.6');kf.appendChild(c);
           var tx=150+(Math.random()-.5)*24,ty=118+Math.random()*6,mx=118+Math.random()*12,my=34+Math.random()*12;
@@ -1892,15 +1895,20 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
         /* ест: наклоняется мордой в миску, жуёт, приподнимается и снова — тоже целым слоем */
         later(function(){var ci=$('#feedCatIn'),bb=null;try{bb=ci.getBBox()}catch(e){}
           var ox=bb?136+.5*(bb.x+bb.width*.35):170,oy=bb?18+.5*(bb.y+bb.height):120;cs.style.transformOrigin=(ox/260*100).toFixed(2)+'% '+(oy/170*100).toFixed(2)+'%';
-          if(cs.animate&&!still){var DN='translate(-4.6%,9.5%) rotate(-33deg)',CH='translate(-4.2%,7.8%) rotate(-29deg)',UP='translate(-1.6%,3%) rotate(-13deg)',E='ease-in-out',kf=[{transform:'none',easing:E,offset:0}];
-            [[.11,DN],[.17,CH],[.23,DN],[.29,CH],[.35,DN],[.41,CH],[.47,DN],[.56,UP],[.65,DN],[.71,CH],[.77,DN],[.83,CH],[.89,DN]].forEach(function(q){kf.push({transform:q[1],easing:E,offset:q[0]})});kf.push({transform:'none',offset:1});
-            cs.eat=cs.animate(kf,{duration:3600});later(function(){ci.classList.add('sleepy')},300);later(function(){ci.classList.remove('sleepy')},3300)}
+          if(cs.animate&&!still){var DN='translate(-4.4%,7.6%) rotate(-33deg)',CH='translate(-4%,6.2%) rotate(-29deg)',UP='translate(-.8%,1.2%) rotate(-7deg)',E='ease-in-out',kf=[{transform:'none',easing:E,offset:0}];
+            /* куснул из миски — поднял голову и жуёт — ещё раз куснул — дожевал */
+            [[.08,DN],[.13,CH],[.18,DN],[.27,UP],[.45,UP],[.53,DN],[.58,CH],[.63,DN],[.72,UP],[.93,UP]].forEach(function(q){kf.push({transform:q[1],easing:E,offset:q[0]})});kf.push({transform:'none',offset:1});
+            cs.eat=cs.animate(kf,{duration:5000});
+            var chew=[{transform:'none',easing:E},{transform:'scale(.95,1.16)',easing:E},{transform:'scale(1.12,.78)',easing:E},{transform:'none'}],open=[{opacity:0,transform:'scaleY(.2)',easing:E},{opacity:1,transform:'scaleY(1)',offset:.35,easing:E},{opacity:0,transform:'scaleY(.2)',offset:.75},{opacity:0,transform:'scaleY(.2)'}],nod=[{transform:'translateY(0)',easing:E},{transform:'translateY(.9%)',easing:E},{transform:'translateY(0)'}];
+            function munch(n){anims.push(mu.animate(chew,{duration:320,iterations:n}));anims.push(mo.animate(open,{duration:320,iterations:n}));anims.push(cm.animate(nod,{duration:320,iterations:n}))}
+            later(function(){munch(3)},1330);later(function(){munch(4)},3570);
+            later(function(){ci.classList.add('sleepy')},300);later(function(){ci.classList.remove('sleepy')},4750)}
           $('#feedLine').textContent=L[0]},3800);
-        later(function(){$('#feedLine').textContent=L[1]},5400);
-        later(function(){cs.style.willChange='';cm.style.willChange='';var ci=$('#feedCatIn');ci.classList.remove('sleepy');$('#feedLine').textContent=L[2];
-          store.set('fedDay',today());var sb=$('#sceneBowls');if(sb)sb.classList.add('fed');mark('feed');say(T('feedSay'))},7500);
+        later(function(){$('#feedLine').textContent=L[1]},6300);
+        later(function(){cs.style.willChange='';cm.style.willChange='';mu.style.willChange='';var ci=$('#feedCatIn');ci.classList.remove('sleepy');$('#feedLine').textContent=L[2];
+          store.set('fedDay',today());var sb=$('#sceneBowls');if(sb)sb.classList.add('fed');mark('feed');say(T('feedSay'))},8900);
       });
-      return function(){alive=false;ts.forEach(clearTimeout);var cs0=$('#feedCatSvg');if(cs0&&cs0.eat)anims.push(cs0.eat);anims.forEach(function(a){try{a.cancel()}catch(e){}})};
+      return function(){alive=false;ts.forEach(clearTimeout);var cs0=$('#feedCatTilt');if(cs0&&cs0.eat)anims.push(cs0.eat);anims.forEach(function(a){try{a.cancel()}catch(e){}})};
     });
   }
   /* ---------- зеркало: мысль на сегодня, одна и та же весь день ---------- */
