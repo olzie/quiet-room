@@ -1086,7 +1086,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     s+=K('M'+pt(side(0,hang))+' Q'+pt(side(.3,hang+.08))+' '+pt(side(.55,hang))+' Q'+pt(side(.8,hang-.06))+' '+pt(side(1,hang+.04))+' M'+pt(foot(0,hang+.02))+' Q'+pt(foot(.25,hang+.1))+' '+pt(foot(.5,hang+.02))+' Q'+pt(foot(.75,hang-.06))+' '+pt(foot(1,hang+.04)),1,'k','opacity=".8"');
     s+=SK('M'+pt(top(.3,0))+' L'+pt(top(.3,1))+' M'+pt(top(.42,0))+' L'+pt(top(.42,1)),1)+SK('M'+pt(top(u0,0))+' L'+pt(top(u0,1))+' L'+pt(side(u0,.78))+' L'+pt(side(u1,.82))+' L'+pt(top(u1,1))+' L'+pt(top(u1,0)),1.1)+K(dd,.8);
     /* складки */
-    s+=K('M'+pt(top(.5,.2))+' Q'+pt(top(.56,.45))+' '+pt(top(.52,.7))+' M'+pt(top(.6,.1))+' Q'+pt(top(.63,.3))+' '+pt(top(.6,.5))+' M'+pt(foot(.3,.1))+' Q'+pt(foot(.33,.3))+' '+pt(foot(.3,.5)),.8,'k','opacity=".5"');
+    s+=K('M'+pt(top(.5,.2))+' Q'+pt(top(.56,.45))+' '+pt(top(.52,.7))+' M'+pt(top(.6,.1))+' Q'+pt(top(.63,.3))+' '+pt(top(.6,.5)),.8,'k','opacity=".5"');
     /* подушки: стоят у изголовья, чуть навалившись на него */
     function pil(v0,v1,col){var bl=top(.24,v0),br=top(.24,v1),tl=[mx(A1,B1,v0)[0]+3,T0-30],tr=[mx(A1,B1,v1)[0]-1,T0-31];
       var d='M'+pt(bl)+' Q'+f((bl[0]+tl[0])/2-5)+' '+f((bl[1]+tl[1])/2)+' '+pt(tl)+' Q'+f((tl[0]+tr[0])/2)+' '+f(tl[1]-5)+' '+pt(tr)+' Q'+f((tr[0]+br[0])/2+5)+' '+f((tr[1]+br[1])/2)+' '+pt(br)+' Q'+f((bl[0]+br[0])/2)+' '+f(bl[1]+4)+' '+pt(bl)+'Z';
