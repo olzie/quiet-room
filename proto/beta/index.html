@@ -521,6 +521,8 @@ html:not([data-theme=night]){--pet-rim:#efb3a0;--pet-cush:#fbe0d3;--bowl1:#ef9f7
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
 }
+#walkerH{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;pointer-events:none;z-index:3}
+#walkerH .wp{position:absolute;inset:0;will-change:transform}#walkerH svg{display:block;width:100%;height:100%;overflow:visible}
 </style>
 
 </head>
@@ -1985,7 +1987,113 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     sv.getAnimations({subtree:true}).forEach(function(a){var e=a.effect;if(!e||!e.target||!e.getTiming||e.getTiming().iterations!==Infinity)return;
       if(all){if(a.playState==='running')a.pause();return}var b=e.target.getBoundingClientRect(),vis=b.right>R.left-20&&b.left<R.right+20;
       if(vis&&a.playState==='paused')a.play();else if(!vis&&a.playState==='running')a.pause()})}
-  function rebuild(){buildScene();addDusk();drawBigArt();drawVase();drawJar();drawLaundry();drawCurtain(curtainT);drawSky();drawClouds();setSceneSleep(catAsleep);applyLang();applySeen();bindActs($('#scene'));themeFix();updSky();if(!$('#ob').hidden)obPlace();bakeLater();setTimeout(function(){viewAnims(false)},60)}
+  function catHeadSVG(open){var s='';seed=45;
+    s+=F(elFill(100,114,48,36),'var(--cat)')+F(elFill(100,128,30,16),'var(--cat-belly)','opacity=".6"');
+    s+=K(fur(elPts(100,114,48,36,.15,2.99,34),-1,5),.8,'kd');
+    s+=SK('M'+elPts(100,114,48,36,2.5,6.92,40).map(function(q){return f(q[0])+' '+f(q[1])}).join('L'),1.4,'kc');
+    s+=open?'<circle cx="82" cy="114" r="3.8" fill="var(--cat-ink)"/><circle cx="118" cy="114" r="3.8" fill="var(--cat-ink)"/><circle cx="83.3" cy="112.7" r="1" fill="var(--cat-belly)"/><circle cx="119.3" cy="112.7" r="1" fill="var(--cat-belly)"/>'
+      :K('M76 115 Q82 120 88 115',1.6,'kc')+K('M112 115 Q118 120 124 115',1.6,'kc');
+    s+='<path d="M96 123 L104 123 L100 128 Z" fill="#9c5a4c"/>'+K('M100 128 Q97 133 93 131 M100 128 Q103 133 107 131',1,'kc');
+    s+=K(ln(76,124,52,120,.6,1)+ln(76,128,54,132,.6,1)+ln(124,124,148,119,.6,1)+ln(124,128,146,133,.6,1),.8,'kb','opacity=".85"');
+    s+='<defs><clipPath id="wkH"><path d="M60 88 Q86 50 112 26 Q132 8 148 14 Q156 18 152 30 Q142 22 138 34 Q132 58 142 90 Z"/></clipPath><clipPath id="wkB"><path d="M14 98 Q30 72 100 80 Q170 76 188 102 Q170 112 128 102 Q80 94 14 98 Z"/></clipPath></defs>';
+    s+=F('M60 88 Q86 50 112 26 Q132 8 148 14 Q156 18 152 30 Q142 22 138 34 Q132 58 142 90 Z','var(--hat)')+'<g clip-path="url(#wkH)">'+K(hatch(60,8,160,92,6,-.55),.8,'kh')+'</g>'+SK('M60 88 Q86 50 112 26 Q132 8 148 14 Q156 18 152 30 Q142 22 138 34 Q132 58 142 90',1.4,'kk');
+    s+=F('M14 98 Q30 72 100 80 Q170 76 188 102 Q170 112 128 102 Q80 94 14 98 Z','var(--hat)')+'<g clip-path="url(#wkB)">'+K(hatch(10,72,192,112,5,.7),.7,'kh')+'</g>'+SK('M14 98 Q30 72 100 80 Q170 76 188 102 Q170 112 128 102 Q80 94 14 98',1.4,'kk')+SK('M64 84 Q100 76 140 86',1.6,'kk');
+    return s}
+  /* Пирожок идёт влево: тело сбоку, голова повёрнута к нам. Рамка 260×200, лапы стоят на y=184, центр по x=130.
+     Возвращает части по отдельности: каждая часть — свой слой, двигаются слои целиком, поэтому карандашный
+     фильтр считается один раз, а не на каждом кадре */
+  function walkerParts(){var BD='M92 112 Q104 86 146 88 Q192 88 206 108 Q218 128 206 150 Q196 164 156 164 L118 164 Q90 162 86 140 Q84 124 92 112 Z';seed=46;
+    function leg(x,far){var L='M'+x+' 146 L'+(x-1)+' 177',o='';
+      o+='<path d="'+L+'" fill="none" stroke="var(--cat-ink)" stroke-width="18" stroke-linecap="round"/><path d="'+L+'" fill="none" stroke="var(--cat)" stroke-width="15" stroke-linecap="round"/>';
+      o+=F(elFill(x-2,181,10.5,6),'var(--cat)')+K(el(x-2,181,10.5,6,.3,1,18),1.3,'kc')+K('M'+(x-5)+' 186 Q'+(x-5.6)+' 182.5 '+(x-4.6)+' 179.5 M'+(x+1)+' 186 Q'+(x+1.6)+' 182.5 '+(x+.8)+' 179.5',1,'kc','opacity=".8"');
+      if(far)o+='<path d="'+L+'" fill="none" stroke="#1a1030" stroke-width="15" stroke-linecap="round" opacity=".28"/>'+F(elFill(x-2,181,10.5,6),'#1a1030','opacity=".28"');
+      return o}
+    var P={};P.lf2=leg(102,1);P.lb2=leg(200,1);
+    var TL='M204 112 Q236 100 236 68 Q236 46 252 44';
+    P.tail='<path d="'+TL+'" fill="none" stroke="var(--cat-ink)" stroke-width="16" stroke-linecap="round"/><path d="'+TL+'" fill="none" stroke="var(--cat)" stroke-width="13" stroke-linecap="round"/>';
+    var b='<defs><clipPath id="wkC"><path d="'+BD+'"/></clipPath></defs>'+F(BD,'var(--cat)')+'<g clip-path="url(#wkC)">'+K(hatch(110,84,224,168,5,.45),.8,'kd','opacity=".8"')+F(elFill(150,166,44,12),'var(--cat-belly)','opacity=".6"')+F(elFill(106,142,20,18),'var(--cat-belly)','opacity=".6"')+'</g>';
+    var TOP=sq(110,92,150,84,204,98,22);P.body=b+SK(BD,1.5,'kc')+K(fur(TOP,-1,3.4),.7,'kd','opacity=".75"');
+    P.lf1=leg(114,0);P.lb1=leg(190,0);
+    P.head='<g transform="translate(6 -2) scale(.82)">'+catHeadSVG(1)+'</g>';
+    return P}
+  /* ===== с наступлением ночи Пирожок сам идёт к большой кровати и запрыгивает на неё ===== */
+  var catWalkRun=null;
+  function catWalkStop(){if(!catWalkRun)return;var r=catWalkRun;catWalkRun=null;clearTimeout(r.tm);if(r.raf)cancelAnimationFrame(r.raf);if(r.off)r.off();if(r.W&&r.W.parentNode)r.W.parentNode.removeChild(r.W);if(r.g&&r.g.parentNode)r.g.parentNode.removeChild(r.g);
+    var sc=$('#sceneCat');if(sc){sc.style.opacity='';if(sc.parentNode&&sc.parentNode.style)sc.parentNode.style.pointerEvents=''}}
+  function catWalk(from){catWalkStop();var still=false;try{still=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+    var sv=$('#scene'),pan=$('#scenePan'),SC=$('#sceneCat');if(still||document.hidden||lightsOut||!sv||!pan||!SC||!document.querySelector('.stage.ready'))return;
+    var NS='http://www.w3.org/2000/svg',WS=.5,WS2=.45,R={},bed=from==='bed';catWalkRun=R;
+    /* пока он идёт, на кровати его ещё нет */
+    SC.style.opacity='0';if(SC.parentNode&&SC.parentNode.style)SC.parentNode.style.pointerEvents='none';
+    var g=document.createElementNS(NS,'g');g.setAttribute('id','walkLayer');g.setAttribute('data-act','walk');g.style.pointerEvents='none';R.g=g;
+    if(bed)g.innerHTML='<g id="loafStart" filter="url(#pencil)" transform="translate('+f(CATBED[0]-155*.41)+' '+f(CATBED[1]-2-240*.41)+') scale(.41)">'+loafSVG()+'</g>';
+    sv.appendChild(g);var LO=bed?g.firstChild:null;
+    /* кот — отдельные слои поверх комнаты, внутри той же движущейся обёртки: фильтр считается один раз */
+    var PARTS=walkerParts(),ORDER=['lf2','lb2','tail','body','lf1','lb1','head'],PIV={lf2:[102,146],lb2:[200,146],lf1:[114,146],lb1:[190,146],tail:[204,112],head:[88,96],body:[130,184]};
+    var W=document.createElement('div');W.id='walkerH';W.style.opacity=bed?'0':'1';var EL={};R.W=W;
+    ORDER.forEach(function(n){var d=document.createElement('div');d.className='wp';d.style.transformOrigin=(PIV[n][0]/260*100)+'% '+(PIV[n][1]/200*100)+'%';
+      d.innerHTML='<svg viewBox="0 0 260 200" aria-hidden="true"><g filter="url(#pencil)"><rect x="0" y="0" width="260" height="200" fill="none" stroke="none"/>'+PARTS[n]+'</g></svg>';W.appendChild(d);EL[n]=d});
+    pan.appendChild(W);
+    var m=sv.getScreenCTM(),PR=pan.getBoundingClientRect();if(!m){catWalkStop();return}
+    var M={a:m.a,d:m.d,e:m.e-PR.left,f:m.f-PR.top},U=WS*m.a;W.style.width=(260*U).toFixed(2)+'px';W.style.height=(200*U).toFixed(2)+'px';
+    function sm(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
+    var P0=bed?[CATBED[0]-4,CATBED[1]+2]:[742,490],P1=[528,476],P2=[327,348],t0=0,last=0;
+    var DIST=Math.sqrt(Math.pow(P1[0]-P0[0],2)+Math.pow(P1[1]-P0[1],2)),STRIDE=27;
+    /* время каждого этапа, мс; если он не спал на лежанке, а играл, идёт сразу */
+    var A=900,B=1400,C=3100,D=C+Math.max(2600,DIST*19.5),E=D+380,F2=E+720,G=F2+320,H=G+1480,H2=H+400,I=H2+220,OFF=bed?0:C-500;
+    /* поза: все величины плавно догоняют цель, поэтому между этапами нет скачков */
+    var KEYS=['dy','rot','pr','lf','lb','tail','hy','hr','walk','tread'],S={},Z={dy:0,rot:0,pr:130,lf:0,lb:0,tail:0,hy:0,hr:0,walk:0,tread:0};
+    KEYS.forEach(function(k){S[k]=Z[k]});
+    function pose(o){var r={};KEYS.forEach(function(k){r[k]=o&&o[k]!=null?o[k]:Z[k]});return r}
+    function draw(x,y,ph,t){
+      /* шаг привязан к пройденному пути, поэтому лапы не скользят по полу */
+      var st=Math.sin(ph)*22*S.walk,tp=t/340*2*Math.PI,l1=Math.max(0,Math.sin(tp))*5*S.tread,l2=Math.max(0,-Math.sin(tp))*5*S.tread;
+      function legT(ang,lift){return 'translate3d(0,'+(-lift*U).toFixed(2)+'px,0) rotate('+ang.toFixed(2)+'deg)'}
+      EL.lf1.style.transform=legT(S.lf+st,l1);EL.lb2.style.transform=legT(S.lb+st,l1);
+      EL.lf2.style.transform=legT(S.lf-st,l2);EL.lb1.style.transform=legT(S.lb-st,l2);
+      EL.tail.style.transform='rotate('+(S.tail-6*S.walk*Math.sin(ph/2)-5*S.tread*Math.sin(tp/2)).toFixed(2)+'deg)';
+      EL.head.style.transform='translate3d(0,'+((S.hy+.9*S.walk*Math.sin(ph*2))*U).toFixed(2)+'px,0) rotate('+S.hr.toFixed(2)+'deg)';
+      var X=M.a*x+M.e,Y=M.d*(y-.5*S.walk*Math.abs(Math.sin(ph)))+M.f+S.dy*U;
+      /* у лежанки он размером со спящего там, на кровати — с сидящего там; между ними уменьшается с глубиной комнаты */
+      var dep=Math.max(0,Math.min(1,(480-y)/(480-P2[1]))),sc=1+(WS2/WS-1)*dep;
+      W.style.transform='translate3d('+X.toFixed(2)+'px,'+Y.toFixed(2)+'px,0) scale('+sc.toFixed(4)+') translate('+((S.pr-130)*U).toFixed(2)+'px,0) rotate('+S.rot.toFixed(2)+'deg) translate('+(-S.pr*U).toFixed(2)+'px,'+(-184*U).toFixed(2)+'px)'}
+    /* камера сама едет за котом, пока человек не тронул комнату; тронул — дальше листает сам */
+    var follow=true,camT=null,camN=0,wr=$('#sceneWrap'),nav=$('#roomNav');
+    function hands(){follow=false}
+    wr.addEventListener('touchstart',hands,{passive:true,capture:true});wr.addEventListener('pointerdown',hands,true);if(nav)nav.addEventListener('click',hands,true);
+    R.off=function(){wr.removeEventListener('touchstart',hands,{capture:true});wr.removeEventListener('pointerdown',hands,true);if(nav)nav.removeEventListener('click',hands,true)};
+    function cam(cx,dt){if(!follow)return;var lo=viewT(VIEWS.length-1),hi=viewT(0);if(Math.abs(hi-lo)<1)return;
+      var T=$('.stage').getBoundingClientRect().width/2-(M.e+M.a*cx);T=Math.max(lo,Math.min(hi,T));
+      if(camT==null)camT=panStop();camT+=(T-camT)*(1-Math.exp(-dt*3.2));panSet(camT);
+      var bi=0,bd=1e9;for(var i=0;i<VIEWS.length;i++){var dd=Math.abs(viewT(i)-camT);if(dd<bd){bd=dd;bi=i}}curView=bi;
+      if(++camN%40===0)viewAnims(false)}
+    function frame(now){if(catWalkRun!==R)return;var t=now-t0+OFF,dt=last?Math.min(.05,(now-last)/1000):0;last=now;var u,x=P0[0],y=P0[1],tg,ph=0,rate=13,cx=P0[0];
+      if(t<A){tg=pose()}
+      else if(t<B){u=(t-A)/(B-A);if(LO)LO.style.opacity=String(1-sm(u));W.style.opacity=String(sm(u));tg=pose()}
+      /* потягуси: передние лапы вперёд, грудь к полу, попа вверх — и обратно */
+      else if(t<C){if(bed){u=(t-B)/(C-B);var s=u<.3?sm(u/.3):u>.72?sm((1-u)/.28):1;x+=4*s;
+          tg=pose({rot:-14*s,pr:196,lf:62*s,lb:-6*s,tail:-14*s,hy:10*s,hr:-6*s});rate=30}else tg=pose()}
+      else if(t<D){u=(t-C)/(D-C);var e=u<.12?u*u/.24:u>.88?.88-(1-u)*(1-u)/.24:u-.06;e=e/.88;
+        x=P0[0]+(P1[0]-P0[0])*e;y=P0[1]+(P1[1]-P0[1])*e;ph=e*DIST/STRIDE*2*Math.PI;cx=x-20;tg=pose({walk:u>.97?0:1})}
+      else if(t<E){x=P1[0];y=P1[1];cx=P2[0]+60;ph=DIST/STRIDE*2*Math.PI;tg=pose({dy:5,lf:30,lb:-30,tail:12,hy:2})}
+      /* прыжок: тело вытянуто, передние лапы вперёд, задние назад, нос по ходу полёта */
+      else if(t<F2){u=(t-E)/(F2-E);var e2=.65*u+.35*sm(u);x=P1[0]+(P2[0]-P1[0])*e2;y=P1[1]+(P2[1]-P1[1])*e2-4*u*(1-u)*74;cx=P2[0]+40;
+        tg=pose({rot:13-24*u,lf:u<.8?58:20,lb:u<.8?-58:-16,tail:38,hr:-4});rate=16}
+      else if(t<G){u=(t-F2)/(G-F2);x=P2[0];y=P2[1];cx=P2[0]+20;var q=Math.sin(Math.PI*u);tg=pose({dy:6*q,lf:32*q,lb:-32*q,tail:10,hy:2*q});rate=22}
+      /* потоптался на месте, устраиваясь */
+      else if(t<H){u=(t-G)/(H-G);x=P2[0]+Math.sin(u*Math.PI*3)*1.6*sm(u*5)*sm((1-u)*5);y=P2[1];cx=P2[0];tg=pose({tread:u<.9?1:0})}
+      else if(t<H2){x=P2[0];y=P2[1];cx=P2[0];tg=pose({dy:3,lf:22,lb:-22})}
+      /* короткая смена на ночную позу: сначала под ним проявляется сидящий, потом он сам тает */
+      else if(t<I){u=(t-H2)/(I-H2);x=P2[0];y=P2[1];cx=P2[0];tg=pose({dy:3,lf:22,lb:-22});SC.style.opacity=String(Math.min(1,u/.55));W.style.opacity=String(1-Math.max(0,(u-.3)/.7))}
+      else{var fl=follow;catWalkStop();if(fl){curView=0;applyView(true)}return}
+      var a=1-Math.exp(-dt*rate);KEYS.forEach(function(k){S[k]+=(tg[k]-S[k])*a});
+      draw(x,y,ph,t);cam(cx,dt);R.raf=requestAnimationFrame(frame)}
+    draw(P0[0],P0[1],0,0);
+    /* ждём, пока закроются настройки и подсказки: прогулку должно быть видно */
+    (function wait(n){if(catWalkRun!==R)return;if(n<600&&(($('#sheet')&&$('#sheet').classList.contains('on'))||($('#ob')&&!$('#ob').hidden))){R.tm=setTimeout(function(){wait(n+1)},200);return}
+      R.tm=setTimeout(function(){if(catWalkRun!==R)return;follow=true;if(curView!==VIEWS.length-1){curView=VIEWS.length-1;applyView(true)}
+        R.tm=setTimeout(function(){if(catWalkRun!==R)return;last=0;t0=performance.now();R.raf=requestAnimationFrame(frame)},bed?500:900)},n?400:800)})(0)}
+  function rebuild(){catWalkStop();buildScene();addDusk();drawBigArt();drawVase();drawJar();drawLaundry();drawCurtain(curtainT);drawSky();drawClouds();setSceneSleep(catAsleep);applyLang();applySeen();bindActs($('#scene'));themeFix();updSky();if(!$('#ob').hidden)obPlace();bakeLater();setTimeout(function(){viewAnims(false)},60)}
   addDusk();updSky();bakeLater();setTimeout(function(){viewAnims(false)},60);
   /* днём тёмные заливки в комнате (потолок, книги, тени) смешиваем с цветом стены; ночью возвращаем как было */
   function themeFix(){var sv=$('#scene');if(!sv)return;var day=THEME!=='night',W=null;
@@ -2000,9 +2108,9 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   var themeBoot=Date.now();
   /* время суток выбрали в открытых настройках: меняем сразу, без долгого перехода, который на это время блокирует экран (иначе окно не закрыть) */
   function setTheme(th){if(th===THEME)return;if($('#sheet').classList.contains('on')){var de=document.documentElement;de.classList.add('thfade');setThemeNow(th);clearTimeout(setTheme.f);setTheme.f=setTimeout(function(){de.classList.remove('thfade')},700);return}if(document.startViewTransition&&!document.hidden&&Date.now()-themeBoot>4000&&!setTheme.busy){setTheme.busy=1;try{var vt=document.startViewTransition(function(){setTheme.busy=0;setThemeNow(th)});vt.finished.then(function(){setTheme.busy=0},function(){setTheme.busy=0})}catch(e){setTheme.busy=0;setThemeNow(th)}return}setThemeNow(th)}
-  function setThemeNow(th){if(th===THEME)return;THEME=th;noteTheme(th);document.documentElement.setAttribute('data-theme',th);npMeta();ART=th==='night'?ART_N:ART_D;
+  function setThemeNow(th){if(th===THEME)return;var wasSpot=catSpot();THEME=th;noteTheme(th);document.documentElement.setAttribute('data-theme',th);npMeta();ART=th==='night'?ART_N:ART_D;
     var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--night').trim());
-    rebuild();updLight()}
+    rebuild();updLight();if(th==='night'&&wasSpot!=='sleep')catWalk(wasSpot)}
   setInterval(function(){if(themePref==='auto'&&!lightsOut)setTheme(clockPhase());updSky()},60000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden&&themePref==='auto'&&!lightsOut)setTheme(clockPhase())});
   var bootT=Date.now(),rsT=null;
