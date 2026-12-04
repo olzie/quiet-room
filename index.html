@@ -1061,20 +1061,51 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   function catGroupSVG(){var sp=catSpot(),zz=function(x,y){return '<g><text class="zz" x="'+x+'" y="'+y+'" font-size="8">z</text><text class="zz" x="'+(x-6)+'" y="'+(y-6)+'" font-size="10">z</text><text class="zz" x="'+(x-13)+'" y="'+(y-13)+'" font-size="12">z</text></g>'};
     if(sp==='bed'){var LS=.41,lx=CATBED[0]-155*LS,ly=CATBED[1]-2-240*LS;return {hint:[CATBED[0],CATBED[1]-46],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="'+(CATBED[0]-58)+'" y="'+(CATBED[1]-70)+'" width="116" height="92" fill="transparent"/><g id="sceneCat" class="loaf"><g filter="url(#pencil)" transform="translate('+f(lx)+' '+f(ly)+') scale('+LS+')">'+loafSVG()+'</g>'+zz(CATBED[0]+30,CATBED[1]-62)+'</g></g>'}}
     if(sp==='play'){var toy=playToy();return {hint:[748,430],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="726" y="394" width="64" height="112" fill="transparent"/><rect x="672" y="438" width="54" height="68" fill="transparent"/><g id="sceneCat" class="toy-'+toy+'"><g filter="url(#pencil)" transform="translate(705 406) scale(.37)"><g class="pcat">'+catSVG('s')+playLegSVG()+'</g></g>'+zz(764,420)+'</g>'+(toy==='yarn'?'<g class="toyYarn" filter="url(#pencil)">'+yarnSVG(717,490,8.5)+'</g>':'<g class="toyMouse" filter="url(#pencil)">'+mouseSVG(726,497)+'</g>')+'</g>'}}
-    return {hint:[336,288],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="278" y="248" width="96" height="110" fill="transparent"/><g id="sceneCat"><g filter="url(#pencil)" transform="translate(290 262) scale(.37)">'+catSVG('s')+'</g>'+zz(312,276)+'</g></g>'}}
-  /* кровать целиком: справа одеяло и плед мягко свисают через край */
-  function bedSVG(){var BX=472,s='<g filter="url(#pencil)">';
-    s+=F('M255 268 L'+BX+' 268 L'+BX+' 345 L255 345 Z','var(--headboard)');
-    s+=SK(pl([[255,345],[255,268],[BX,268],[BX,345]],false)+ln(255,300,BX,300,.7)+ln(330,268,330,300,.7)+ln(412,268,412,300,.7),1.2);
-    var P1='M268 290 Q300 282 340 286 Q348 300 344 322 Q306 328 270 326 Q262 306 268 290Z',P2='M352 284 Q400 279 446 284 Q452 302 447 321 Q400 326 352 322 Q346 302 352 284Z',P3='M300 318 Q318 300 330 296 Q360 306 396 312 Q380 330 370 342 Q332 336 300 318Z';
-    s+=F(P1,'var(--pillow)')+F(P2,'var(--pillow)')+F(P3,'#6b6392');
-    s+=SK(P1,1.1)+SK(P2,1.1)+SK(P3,1.2)+K('M310 316 Q340 312 368 330 M282 300 Q310 296 334 300 M372 300 Q400 296 432 302',.7,'k','opacity=".5"');
-    var DV='M252 344 Q320 338 400 336 Q440 334 '+(BX-4)+' 336 Q'+(BX+14)+' 372 '+(BX+26)+' 430 Q'+(BX+36)+' 470 '+(BX+24)+' 488 Q470 496 440 492 Q420 490 400 488 Q330 474 262 482 Q200 490 138 488 Q150 476 176 468 Q214 448 230 420 Q226 390 238 356 Q242 346 252 344 Z';
-    s+=F(DV,'var(--blanket)')+SK(DV,1.4);
-    s+=SK('M250 362 Q300 354 360 358 M262 400 Q270 440 250 470 M296 386 Q308 424 296 462 M190 472 Q220 462 242 476 M232 430 Q246 444 238 462 M'+(BX-2)+' 352 Q'+(BX+10)+' 392 '+(BX+18)+' 472 M'+(BX+16)+' 410 Q'+(BX+28)+' 450 '+(BX+30)+' 478',.9);
-    var TE=BX+18,TY=452,TH='M300 352 Q350 346 400 348 Q440 346 '+(BX-2)+' 348 Q'+(BX+10)+' 384 '+TE+' '+TY+' Q440 442 400 432 Q370 422 342 416 Q326 384 300 352Z';
-    s+=F(TH,'var(--blanket2)')+SK(TH,1.2)+K('M'+(BX-2)+' 352 Q'+(BX+6)+' 392 '+(BX+10)+' 446',.8,'k','opacity=".55"');
-    var dd='';for(var x=342;x<=TE;x+=3.5){var y=x<400?416+(x-342)*16/58:432+(x-400)*(TY-432)/(TE-400);dd+=ln(x,y,x+1+j(1.5),y+14+j(4),.4,1)}s+=K(dd,.8);
+    var bx=BEDCAT[0]-37,by=BEDCAT[1]-86;return {hint:[bx+46,by+26],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="'+(bx-12)+'" y="'+(by-14)+'" width="96" height="110" fill="transparent"/><g id="sceneCat"><g filter="url(#pencil)" transform="translate('+bx+' '+by+') scale(.37)">'+catSVG('s')+'</g>'+zz(bx+22,by+14)+'</g></g>'}}
+  /* кровать целиком: стоит изголовьем к стене и уходит в глубину по общей перспективе комнаты.
+     Понятная коробка — изголовье, каркас, матрас под одеялом, две подушки, отворот и плед в ногах */
+  var BEDCAT=[298,382];/* где на одеяле сидит Пирожок (точка между лапами) */
+  function bedSVG(){var BX=460,T0=350,F0=392,yf=462,C0x=111,D0x=365,sc=1.237,H=42*sc,Tf=yf-H,s='<g filter="url(#pencil)">';seed=77;
+    function mx(a,b,u){return [a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}
+    function pt(q){return f(q[0])+' '+f(q[1])}
+    function poly(a){return 'M'+a.map(pt).join(' L')+' Z'}
+    var A1=[255,T0],B1=[BX,T0],C1=[C0x,Tf],D1=[D0x,Tf],B0=[BX,F0],D0=[D0x,yf],C0=[C0x,yf];
+    function Lt(u){return mx(A1,C1,u)}function Rt(u){return mx(B1,D1,u)}
+    function top(u,v){return mx(Lt(u),Rt(u),v)}
+    /* на боковой грани: u — вдоль кровати, h — доля высоты сверху вниз */
+    function side(u,h){var t=Rt(u),b=mx(B0,D0,u);return mx(t,b,h)}
+    function foot(v,h){var t=mx(C1,D1,v),b=mx(C0,D0,v);return mx(t,b,h)}
+    /* тень на полу */
+    s+='<path d="'+poly([[C0x-8,yf+2],[D0x+6,yf+5],[BX+12,F0+6],[BX,F0],[D0x,yf-2],[C0x,yf-2]])+'" fill="#000" opacity=".16"/>';
+    /* изголовье */
+    var HB='M255 '+(T0+4)+' L255 272 Q255 262 265 262 L'+(BX-10)+' 262 Q'+BX+' 262 '+BX+' 272 L'+BX+' '+(T0+4)+' Z';
+    s+=F(HB,'var(--headboard)')+SK(HB.replace(' Z',''),1.3)+K(ln(323,264,323,T0,.6)+ln(392,264,392,T0,.6),.9,'k','opacity=".7"');
+    /* каркас: боковая грань и торец */
+    var SD=poly([B1,B0,D0,D1]),FT=poly([C1,D1,D0,C0]);
+    s+=F(SD,'var(--headboard)')+F(FT,'var(--headboard)');
+    /* одеяло: верх и свес по боку и торцу, край свеса чуть волной */
+    var hang=.62,SH='M'+pt(side(0,0))+' L'+pt(side(0,hang))+' Q'+pt(side(.3,hang+.08))+' '+pt(side(.55,hang))+' Q'+pt(side(.8,hang-.06))+' '+pt(side(1,hang+.04))+' L'+pt(side(1,0))+' Z',
+        FH='M'+pt(foot(0,0))+' L'+pt(foot(0,hang+.02))+' Q'+pt(foot(.25,hang+.1))+' '+pt(foot(.5,hang+.02))+' Q'+pt(foot(.75,hang-.06))+' '+pt(foot(1,hang+.04))+' L'+pt(foot(1,0))+' Z',TP=poly([A1,B1,D1,C1]);
+    s+=F(SH,'var(--blanket)')+F(FH,'var(--blanket)')+F(TP,'var(--blanket)');
+    /* отворот одеяла у подушек */
+    var FD=poly([top(.3,0),top(.3,1),top(.42,1),top(.42,0)]);s+=F(FD,'var(--blanket2)');
+    /* плед в ногах: полоса поперёк, свисает с бока, по нижнему краю бахрома */
+    var u0=.68,u1=.92,TH=poly([top(u0,0),top(u0,1),side(u0,.78),side(u1,.82),top(u1,1),top(u1,0)]);
+    s+=F(TH,'var(--blanket2)');
+    var dd='';for(var i=0;i<=14;i++){var q=mx(side(u0,.78),side(u1,.82),i/14);dd+=ln(q[0],q[1],q[0]+j(1.2),q[1]+7*sc+j(2.5),.4,1)}
+    /* контуры */
+    s+=SK(poly([A1,C1,C0,D0,B0,B1]).replace(' Z',''),1.4)+SK('M'+pt(C1)+' L'+pt(D1)+' L'+pt(D0)+' M'+pt(D1)+' L'+pt(B1),1.2);
+    s+=K('M'+pt(side(0,hang))+' Q'+pt(side(.3,hang+.08))+' '+pt(side(.55,hang))+' Q'+pt(side(.8,hang-.06))+' '+pt(side(1,hang+.04))+' M'+pt(foot(0,hang+.02))+' Q'+pt(foot(.25,hang+.1))+' '+pt(foot(.5,hang+.02))+' Q'+pt(foot(.75,hang-.06))+' '+pt(foot(1,hang+.04)),1,'k','opacity=".8"');
+    s+=SK('M'+pt(top(.3,0))+' L'+pt(top(.3,1))+' M'+pt(top(.42,0))+' L'+pt(top(.42,1)),1)+SK('M'+pt(top(u0,0))+' L'+pt(top(u0,1))+' L'+pt(side(u0,.78))+' L'+pt(side(u1,.82))+' L'+pt(top(u1,1))+' L'+pt(top(u1,0)),1.1)+K(dd,.8);
+    /* складки */
+    s+=K('M'+pt(top(.5,.2))+' Q'+pt(top(.56,.45))+' '+pt(top(.52,.7))+' M'+pt(top(.6,.1))+' Q'+pt(top(.63,.3))+' '+pt(top(.6,.5))+' M'+pt(foot(.3,.1))+' Q'+pt(foot(.33,.3))+' '+pt(foot(.3,.5)),.8,'k','opacity=".5"');
+    /* подушки: стоят у изголовья, чуть навалившись на него */
+    function pil(v0,v1,col){var bl=top(.24,v0),br=top(.24,v1),tl=[mx(A1,B1,v0)[0]+3,T0-30],tr=[mx(A1,B1,v1)[0]-1,T0-31];
+      var d='M'+pt(bl)+' Q'+f((bl[0]+tl[0])/2-5)+' '+f((bl[1]+tl[1])/2)+' '+pt(tl)+' Q'+f((tl[0]+tr[0])/2)+' '+f(tl[1]-5)+' '+pt(tr)+' Q'+f((tr[0]+br[0])/2+5)+' '+f((tr[1]+br[1])/2)+' '+pt(br)+' Q'+f((bl[0]+br[0])/2)+' '+f(bl[1]+4)+' '+pt(bl)+'Z';
+      return F(d,col)+SK(d,1.1)+K('M'+f(tl[0]+14)+' '+f(tl[1]+12)+' Q'+f((tl[0]+tr[0])/2)+' '+f(tl[1]+8)+' '+f(tr[0]-16)+' '+f(tr[1]+13),.7,'k','opacity=".5"')}
+    s+=pil(.05,.48,'var(--pillow)')+pil(.52,.95,'var(--pillow)');
+    var c0=top(.2,.5),CU='M'+f(c0[0]-30)+' '+f(c0[1]-6)+' Q'+f(c0[0]-8)+' '+f(c0[1]-26)+' '+f(c0[0]+8)+' '+f(c0[1]-24)+' Q'+f(c0[0]+34)+' '+f(c0[1]-14)+' '+f(c0[0]+30)+' '+f(c0[1]+2)+' Q'+f(c0[0]+2)+' '+f(c0[1]+10)+' '+f(c0[0]-30)+' '+f(c0[1]-6)+'Z';
+    s+=F(CU,'#6b6392')+SK(CU,1.1);
     return s+'</g>'}
   /* стена справа от кровати: гирлянда, столик с зеркалом, вешалка, дверь, растение, встроенный шкаф */
   function roomWallSVG(){var s='',w='',TB=14-SE,DX=526,D0=724,D1=804,DT=150;
@@ -2107,7 +2138,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     var m=sv.getScreenCTM(),PR=pan.getBoundingClientRect();if(!m){catWalkStop();return}
     var M={a:m.a,d:m.d,e:m.e-PR.left,f:m.f-PR.top},U=WS*m.a;W.style.width=(260*U).toFixed(2)+'px';W.style.height=(200*U).toFixed(2)+'px';
     function sm(u){u=Math.max(0,Math.min(1,u));return u*u*(3-2*u)}
-    var P0=bed?[CATBED[0]-4,CATBED[1]+2]:[742,490],P1=[528,476],P2=[327,348],t0=0,last=0;
+    var P0=bed?[CATBED[0]-4,CATBED[1]+2]:[742,490],P1=[452,474],P2=[BEDCAT[0],BEDCAT[1]],t0=0,last=0;
     var DIST=Math.sqrt(Math.pow(P1[0]-P0[0],2)+Math.pow(P1[1]-P0[1],2)),STRIDE=27;
     /* время каждого этапа, мс; если он не спал на лежанке, а играл, идёт сразу */
     var A=900,B=1400,C=3100,D=C+Math.max(2600,DIST*19.5),E=D+380,F2=E+720,G=F2+320,H=G+1480,H2=H+400,I=H2+220,OFF=bed?0:C-500;
