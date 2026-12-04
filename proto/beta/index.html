@@ -1051,9 +1051,9 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     if(sp==='play'){var toy=playToy();return {hint:[748,430],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="726" y="394" width="64" height="112" fill="transparent"/><rect x="672" y="438" width="54" height="68" fill="transparent"/><g id="sceneCat" class="toy-'+toy+'"><g filter="url(#pencil)" transform="translate(705 406) scale(.37)"><g class="pcat">'+catSVG('s')+playLegSVG()+'</g></g>'+zz(764,420)+'</g>'+(toy==='yarn'?'<g class="toyYarn" filter="url(#pencil)">'+yarnSVG(717,490,8.5)+'</g>':'<g class="toyMouse" filter="url(#pencil)">'+mouseSVG(726,497)+'</g>')+'</g>'}}
     return {hint:[336,288],s:'<g class="hot" data-act="cat" tabindex="0" role="button" aria-label=""><rect x="278" y="248" width="96" height="110" fill="transparent"/><g id="sceneCat"><g filter="url(#pencil)" transform="translate(290 262) scale(.37)">'+catSVG('s')+'</g>'+zz(312,276)+'</g></g>'}}
   /* кровать целиком: справа одеяло и плед мягко свисают через край */
-  function bedSVG(){var BX=472,s='<g filter="url(#pencil)">';
+  function bedSVG(){var BX=460,s='<g filter="url(#pencil)">';
     s+=F('M255 268 L'+BX+' 268 L'+BX+' 345 L255 345 Z','var(--headboard)');
-    s+=SK(pl([[255,345],[255,268],[BX,268],[BX,345]],false)+ln(255,300,BX,300,.7)+ln(330,268,330,300,.7)+ln(412,268,412,300,.7),1.2);
+    s+=SK(pl([[255,345],[255,268],[BX,268],[BX,345]],false)+ln(255,300,BX,300,.7)+ln(323,268,323,300,.7)+ln(392,268,392,300,.7),1.2);
     var P1='M268 290 Q300 282 340 286 Q348 300 344 322 Q306 328 270 326 Q262 306 268 290Z',P2='M352 284 Q400 279 446 284 Q452 302 447 321 Q400 326 352 322 Q346 302 352 284Z',P3='M300 318 Q318 300 330 296 Q360 306 396 312 Q380 330 370 342 Q332 336 300 318Z';
     s+=F(P1,'var(--pillow)')+F(P2,'var(--pillow)')+F(P3,'#6b6392');
     s+=SK(P1,1.1)+SK(P2,1.1)+SK(P3,1.2)+K('M310 316 Q340 312 368 330 M282 300 Q310 296 334 300 M372 300 Q400 296 432 302',.7,'k','opacity=".5"');
