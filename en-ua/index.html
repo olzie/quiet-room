@@ -713,7 +713,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     if(v==='banana'){over+=L('M100 41 Q100 32 103 25','#8a6a3a',4.4)}
     return s+over+'</g>'}
   /* маленькая мордочка в шапке для выбора в настройках */
-  function hatIcon(v){seed=90;return '<svg viewBox="2 0 196 164" aria-hidden="true"><g filter="url(#pencil)">'+F(elFill(100,114,48,36),'var(--cat)')+F(elFill(100,128,30,16),'var(--cat-belly)','opacity=".6"')+K(el(100,114,48,36,.4,1,30),1.6,'kc')
+  function hatIcon(v){seed=90;return '<svg viewBox="2 0 196 164" aria-hidden="true"><g>'+F(elFill(100,114,48,36),'var(--cat)')+F(elFill(100,128,30,16),'var(--cat-belly)','opacity=".6"')+K(el(100,114,48,36,.4,1,30),1.6,'kc')
     +'<circle cx="82" cy="114" r="4.2" fill="var(--cat-ink)"/><circle cx="118" cy="114" r="4.2" fill="var(--cat-ink)"/><path d="M96 123 L104 123 L100 128 Z" fill="#9c5a4c"/>'+K('M100 128 Q97 133 93 131 M100 128 Q103 133 107 131',1.2,'kc')+hatSVG('i'+v,v)+'</g></svg>'}
   function catSVG(id){
     seed=42;var s='';
