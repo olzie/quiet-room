@@ -1191,7 +1191,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     s+='<g filter="url(#pencil)">'+w+'</g>';
     /* зеркало над столиком: днём в нём небо, ночью луна; по нажатию — мысль на сегодня */
     var mx=DX+70,my=204,mi='';
-    mi+=F(elFill(mx,my,35,35),'var(--wall-l)')+F(elFill(mx,my,29,29),THEME==='night'?'#0c1530':'var(--sky1)');
+    mi+=F(elFill(mx,my,35,35),'var(--wall-l)')+F(elFill(mx,my,29,29),THEME==='night'?'#0c1530':((getComputedStyle(document.documentElement).getPropertyValue('-'+'-sky1')||'').trim()||'#b7d6ec'));
     if(THEME==='night')mi+='<circle cx="'+(mx+9.5)+'" cy="'+(my-11)+'" r="6.8" fill="var(--moon)" opacity=".85"/>';
     mi+=SK(el(mx,my,35,35,.5),1.3)+K(el(mx,my,29,29,.4,1),.8,'k','opacity=".6"')+K('M'+(mx-19)+' '+(my-6)+' L'+(mx-5)+' '+(my-19)+' M'+(mx-14)+' '+(my+12)+' L'+(mx+6)+' '+(my-8),.8,'k','opacity=".4"');
     s+='<g class="hot" data-act="mirror" tabindex="0" role="button" aria-label=""><rect x="'+(mx-40)+'" y="'+(my-40)+'" width="80" height="80" fill="transparent"/><g class="bk" filter="url(#pencil)">'+mi+'</g></g>';
