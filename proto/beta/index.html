@@ -983,7 +983,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   /* миски Пирожка: чистые ровные формы без двойных обводок — мелкие вещи от «дрожащего» карандаша рябят */
   function bowlsSVG(cx,cy){var o='',MAT='M'+(cx-37)+' '+(cy+2)+' Q'+(cx-39)+' '+(cy-8)+' '+(cx-29)+' '+(cy-9)+' L'+(cx+29)+' '+(cy-9)+' Q'+(cx+39)+' '+(cy-8)+' '+(cx+37)+' '+(cy+2)+' Z';
     o+=F(elFill(cx,cy+2.6,39,2.6),'#000','opacity=".13"')+F(MAT,'var(--pet-cush)','opacity=".8"')+K(MAT,1,'k','opacity=".8"');
-    [[cx-17,'var(--bowl1)',1],[cx+17,'var(--bowl2)',0]].forEach(function(b){var x=b[0],y=cy-4,R=12.5,RY=3.4,
+    [[cx-17,'var(--bowl2)',0],[cx+17,'var(--bowl1)',1]].forEach(function(b){var x=b[0],y=cy-4,R=12.5,RY=3.4,
         BODY='M'+(x-R)+' '+(y-9)+' L'+(x-R+2.6)+' '+(y+1.6)+' Q'+x+' '+(y+4.6)+' '+(x+R-2.6)+' '+(y+1.6)+' L'+(x+R)+' '+(y-9);
       o+=F(BODY+' Z',b[1]);
       o+=F(elFill(x,y-9,R,RY),b[2]?'var(--bowl-in)':'var(--water)');
@@ -1989,7 +1989,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
       /* мордочка отдельным слоем поверх: ею он жуёт */
       +lay('feedMunch','<g transform="translate(136 18) scale(.5)">'+F(elFill(100,129,22,12),'var(--cat)')+F(elFill(100,129,22,12),'var(--cat-belly)','opacity=".6"')+'<path d="M96 123 L104 123 L100 128 Z" fill="#9c5a4c"/>'+K('M100 128 Q97 133 93 131 M100 128 Q103 133 107 131',1,'kc')+'</g>')
       +lay('feedMouth','<g transform="translate(136 18) scale(.5)"><ellipse cx="100" cy="133.5" rx="5" ry="3.6" fill="var(--cat-ink)"/><ellipse cx="100" cy="135" rx="2.6" ry="1.5" fill="#9c5a4c"/></g>')+'</div></div>';
-    art+=lay('feedBowlsSvg','<g id="feedBowls" class="'+(fed?'fed':'')+'" transform="translate(120 140) scale(-2 2) translate(-100 -100)">'+bowlsSVG(100,100)+'</g>');
+    art+=lay('feedBowlsSvg','<g id="feedBowls" class="'+(fed?'fed':'')+'" transform="translate(120 140) scale(2 2) translate(-100 -100)">'+bowlsSVG(100,100)+'</g>');
     art+=lay('feedBag',bag,fed?'gone':'');
     art+='<svg id="kibFall" class="fl" '+VB+'></svg>';
     openSheet('<h2 id="sheetTitle">'+T('feedTitle')+'</h2><p id="feedLine">'+T(fed?'feedFull':'feedIntro')+'</p><div class="feedbox"><div class="fstage">'+art+'</div></div>'+(fed?'':'<div class="row"><button class="btn" id="feedGo">'+T('feedBtn')+'</button></div>'),function(){
