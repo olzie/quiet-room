@@ -1877,7 +1877,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     function lay(id,inner,cls){return '<svg id="'+id+'" class="fl'+(cls?' '+cls:'')+'" '+VB+'><g filter="url(#pencil)">'+inner+'</g></svg>'}
     var bag=F('M52 22 L88 22 L92 68 L48 68 Z','var(--pet-rim)')+F('M52 22 L56 12 L84 12 L88 22 Z','var(--pet-cush)')+SK(pl([[52,22],[88,22],[92,68],[48,68]],true,.4,1)+pl([[52,22],[56,12],[84,12],[88,22]],false,.3,1),1.2)
       +F(elFill(70,46,11,11),'var(--pillow)')+'<path d="M63 46 q6 -5 12 0 q-6 5 -12 0 M74 46 l4 -3 v6z" fill="var(--bowl1)"/>';
-    var art='<div class="fl" id="feedCatMove"'+(fed?'':' style="transform:translateX(48.46%)"')+'>'+lay('feedCatSvg','<g transform="translate(136 18) scale(.5)"><g class="'+(fed?'sleepy':'')+'" id="feedCatIn">'+catSVG('f')+'</g></g>')+'</div>';
+    var art='<div class="fl" id="feedCatMove"'+(fed?'':' style="transform:translateX(30%);opacity:0"')+'>'+lay('feedCatSvg','<g transform="translate(136 18) scale(.5)"><g class="'+(fed?'sleepy':'')+'" id="feedCatIn">'+catSVG('f')+'</g></g>')+'</div>';
     art+=lay('feedBowlsSvg','<g id="feedBowls" class="'+(fed?'fed':'')+'" transform="translate(120 140) scale(-2 2) translate(-100 -100)">'+bowlsSVG(100,100)+'</g>');
     art+=lay('feedBag',bag,fed?'gone':'');
     art+='<svg id="kibFall" class="fl" '+VB+'></svg>';
@@ -1888,23 +1888,23 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
           cm=$('#feedCatMove'),cs=$('#feedCatSvg');
         /* слои, которые сейчас поедут, заранее выносим в отдельные слои отрисовки */
         [bagL,cm,cs].forEach(function(e){e.style.willChange='transform'});
-        if(bagL.animate&&!still)anims.push(bagL.animate([{transform:'rotate(0deg)'},{transform:'rotate(62deg)',offset:.25},{transform:'rotate(62deg)',offset:.75},{transform:'rotate(0deg)'}],{duration:2100,easing:'ease-in-out'}));
+        if(bagL.animate&&!still)anims.push(bagL.animate([{transform:'rotate(0deg)',easing:'ease-in-out'},{transform:'rotate(62deg)',offset:.22,easing:'linear'},{transform:'rotate(62deg)',offset:.8,easing:'ease-in-out'},{transform:'rotate(0deg)'}],{duration:2400}));
         for(var i=0;i<16;i++)(function(i){var c=document.createElementNS(NS,'circle');c.setAttribute('r',(1.8+Math.random()*.8).toFixed(2));c.setAttribute('fill','var(--kib2)');c.setAttribute('stroke','var(--kib)');c.setAttribute('stroke-width','.6');kf.appendChild(c);
           var tx=150+(Math.random()-.5)*24,ty=118+Math.random()*6,mx=118+Math.random()*12,my=34+Math.random()*12;
-          if(c.animate&&!still){c.setAttribute('cx',0);c.setAttribute('cy',0);c.style.opacity=0;var a=c.animate([{transform:'translate(98px,30px)',opacity:0},{transform:'translate(104px,32px)',opacity:1,offset:.1},{transform:'translate('+mx+'px,'+my+'px)',offset:.45},{transform:'translate('+tx+'px,'+ty+'px)',opacity:1,offset:.95},{transform:'translate('+tx+'px,'+ty+'px)',opacity:0}],{duration:900,delay:480+i*70,easing:'cubic-bezier(.4,0,.8,1)',fill:'both'});a.onfinish=function(){c.remove()}}else c.remove()})(i);
+          if(c.animate&&!still){c.setAttribute('cx',0);c.setAttribute('cy',0);c.style.opacity=0;var a=c.animate([{transform:'translate(98px,30px)',opacity:0},{transform:'translate(104px,32px)',opacity:1,offset:.1},{transform:'translate('+mx+'px,'+my+'px)',offset:.45},{transform:'translate('+tx+'px,'+ty+'px)',opacity:1,offset:.95},{transform:'translate('+tx+'px,'+ty+'px)',opacity:0}],{duration:650,delay:560+i*60,easing:'cubic-bezier(.4,0,.8,1)',fill:'both'});a.onfinish=function(){c.remove()}}else c.remove()})(i);
         later(function(){$('#feedBowls').classList.add('fed')},1400);
         /* Пирожок подходит к миске: едет весь слой с котом */
-        later(function(){if(cm.animate&&!still)anims.push(cm.animate([{transform:'translateX(48.46%)'},{transform:'translateX(0)'}],{duration:1100,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'}));cm.style.transform=''},1900);
-        later(function(){bagL.style.willChange=''},2300);
+        later(function(){if(cm.animate&&!still)anims.push(cm.animate([{transform:'translateX(30%)',opacity:0},{transform:'translateX(19%)',opacity:1,offset:.35},{transform:'translateX(0)',opacity:1}],{duration:1500,easing:'cubic-bezier(.25,.6,.3,1)',fill:'forwards'}));cm.style.transform='';cm.style.opacity=''},2200);
+        later(function(){bagL.style.willChange=''},2600);
         var L=T('feedEat');
         /* ест: кивает головой вокруг передних лап, тоже целым слоем */
         later(function(){var ci=$('#feedCatIn'),bb=null;try{bb=ci.getBBox()}catch(e){}
           var ox=bb?136+.5*(bb.x+bb.width*.35):170,oy=bb?18+.5*(bb.y+bb.height):120;cs.style.transformOrigin=(ox/260*100).toFixed(2)+'% '+(oy/170*100).toFixed(2)+'%';
           if(cs.animate&&!still)cs.eat=cs.animate([{transform:'none'},{transform:'translateY(1.18%) rotate(-5deg)'},{transform:'none'}],{duration:600,easing:'ease-in-out',iterations:Infinity});
-          $('#feedLine').textContent=L[0]},3000);
-        later(function(){$('#feedLine').textContent=L[1]},4600);
-        later(function(){if(cs.eat)cs.eat.cancel();cs.style.willChange='';cm.style.willChange='';var ci=$('#feedCatIn');ci.classList.add('sleepy');$('#feedLine').textContent=L[2];
-          store.set('fedDay',today());var sb=$('#sceneBowls');if(sb)sb.classList.add('fed');mark('feed');say(T('feedSay'))},6400);
+          $('#feedLine').textContent=L[0]},3800);
+        later(function(){$('#feedLine').textContent=L[1]},5400);
+        later(function(){var done=function(){cs.style.willChange='';cm.style.willChange=''};if(cs.eat){try{var it=cs.eat.effect.getComputedTiming().currentIteration||0;cs.eat.effect.updateTiming({iterations:Math.floor(it)+1});cs.eat.onfinish=done}catch(e){cs.eat.cancel();done()}}else done();var ci=$('#feedCatIn');ci.classList.add('sleepy');$('#feedLine').textContent=L[2];
+          store.set('fedDay',today());var sb=$('#sceneBowls');if(sb)sb.classList.add('fed');mark('feed');say(T('feedSay'))},7200);
       });
       return function(){alive=false;ts.forEach(clearTimeout);var cs0=$('#feedCatSvg');if(cs0&&cs0.eat)anims.push(cs0.eat);anims.forEach(function(a){try{a.cancel()}catch(e){}})};
     });
