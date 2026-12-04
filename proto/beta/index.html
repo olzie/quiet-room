@@ -1021,9 +1021,11 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   var GARL=[['warm','#f6e3a1'],['pink','#f7c1d2'],['peach','#f9cdb0'],['mint','#bfe6cf'],['blue','#bcd9f5'],['lilac','#d5c6f2'],['mix',null]];
   function curGarl(){var v=store.get('garland','warm');for(var i=0;i<GARL.length;i++)if(GARL[i][0]===v)return v;return 'warm'}
   function garlCols(v){if(v==='mix')return GARL.slice(1,6).map(function(g){return g[1]});for(var i=0;i<GARL.length;i++)if(GARL[i][0]===v)return [GARL[i][1]];return [GARL[0][1]]}
+  /* градиенты свечения лежат отдельно от рисунка, чтобы сам рисунок гирлянды запекался в картинку */
+  function garlandDefs(){return '<defs>'+garlCols(curGarl()).map(function(c,i){return '<radialGradient id="gbl'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".9"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'}).join('')+'</defs>'}
   function garlandSVG(x0,x1,y,sag){var GP=[],lit=evening(),cols=garlCols(curGarl());for(var i=0;i<=11;i++){var t=i/11;GP.push([x0+(x1-x0)*t,y+Math.sin(t*3.1416)*sag])}
-    var o='<defs>'+cols.map(function(c,i){return '<radialGradient id="gbl'+i+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".9"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>'}).join('')+'</defs>'+K('M'+GP.map(function(q){return f(q[0])+' '+f(q[1])}).join('L'),.9,'k','opacity=".7"');
-    GP.slice(1,-1).forEach(function(q,i){var ci=i%cols.length;if(lit)o+='<circle cx="'+f(q[0])+'" cy="'+f(q[1]+5)+'" r="9" fill="url(#gbl'+ci+')"/>';o+=F(elFill(q[0],q[1]+5,2.6,3.2),cols[ci],lit?'':'opacity=".8"')+K(el(q[0],q[1]+5,2.6,3.2,.2,1),.7)});
+    var o=K('M'+GP.map(function(q){return f(q[0])+' '+f(q[1])}).join('L'),.9,'k','opacity=".7"');
+    GP.slice(1,-1).forEach(function(q,i){var ci=i%cols.length;if(lit)o+='<circle cx="'+f(q[0])+'" cy="'+f(q[1]+5)+'" r="9" fill="url(#gbl'+ci+')"/>';o+=(lit?F(elFill(q[0],q[1]+5,2.6,3.2),cols[ci]):F(elFill(q[0],q[1]+5,2.6,3.2),'var(--pillow)')+F(elFill(q[0],q[1]+5,2.6,3.2),cols[ci],'opacity=".28"'))+K(el(q[0],q[1]+5,2.6,3.2,.2,1),.7)});
     /* концы привязаны к гвоздикам: петелька вокруг шляпки и короткий хвостик провода */
     [[x0,1],[x1,-1]].forEach(function(e){var x=e[0],d=e[1];o+='<circle cx="'+f(x)+'" cy="'+f(y-1.5)+'" r="2.1" fill="var(--ink)"/>'+K('M'+f(x-2.8)+' '+f(y-.5)+' Q'+f(x)+' '+f(y-5.5)+' '+f(x+2.8)+' '+f(y-.5),.8,'k','opacity=".75"')+K('M'+f(x)+' '+f(y+.5)+' q'+f(-d*3)+' 6 '+f(-d*1.5)+' 13',.8,'k','opacity=".6"')});return o}
   function tallPlantSVG(x,base,sc){var o=F('M'+(x-13*sc)+' '+(base-30*sc)+' L'+(x+13*sc)+' '+(base-30*sc)+' L'+(x+9*sc)+' '+base+' L'+(x-9*sc)+' '+base+'Z','var(--table)')+SK(pl([[x-13*sc,base-30*sc],[x+13*sc,base-30*sc],[x+9*sc,base],[x-9*sc,base]],true,.4,1),1.1);
@@ -1137,7 +1139,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
         +SK(pl([[432,149],[450,149],[450,171],[432,171]],true,.3,1),1.1)+K(pl([[434.5,151.5],[447.5,151.5],[447.5,168.5],[434.5,168.5]],true,.2,1),.6,'k','opacity=".6"')+'</g>';
       s+='<g filter="url(#pencil)">'+q+'</g>'+'<g class="hot" data-act="dream" tabindex="0" role="button" aria-label=""><rect x="412" y="178" width="36" height="66" fill="transparent"/><g id="dreamC"><g class="bk" filter="url(#pencil)">'+dq+'</g></g></g>'})();
     /* гирлянда ниже, над зеркалом и дверью, концы на гвоздиках */
-    s+='<g class="hot" data-act="garland" tabindex="0" role="button" aria-label=""><rect x="548" y="90" width="330" height="46" fill="transparent"/><g class="bk" filter="url(#pencil)">'+garlandSVG(548,878,98,24)+'</g></g>';
+    s+='<g class="hot" data-act="garland" tabindex="0" role="button" aria-label=""><rect x="548" y="90" width="330" height="46" fill="transparent"/>'+garlandDefs()+'<g class="bk" filter="url(#pencil)">'+garlandSVG(548,878,98,24)+'</g></g>';
     w+='<g transform="translate('+DX+' 0)">';
     /* письменный стол у стены: столешница видна сверху, под ней царга с двумя ящиками; стул задвинут */
     function box(pts,fill,sh){var d='M'+pts.map(function(q){return q[0]+' '+q[1]}).join(' L')+' Z';return F(d,fill)+(sh?'<path d="'+d+'" fill="#000" opacity="'+sh+'"/>':'')}
