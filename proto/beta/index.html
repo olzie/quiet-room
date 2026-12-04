@@ -2237,9 +2237,12 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
       W.style.transform='translate3d('+X.toFixed(2)+'px,'+Y.toFixed(2)+'px,0) scale('+sc.toFixed(4)+') translate('+((S.pr-130)*U).toFixed(2)+'px,0) rotate('+S.rot.toFixed(2)+'deg) translate('+(-S.pr*U).toFixed(2)+'px,'+(-184*U).toFixed(2)+'px)'}
     /* камера сама едет за котом, пока человек не тронул комнату; тронул — дальше листает сам */
     var follow=true,camT=null,camN=0,wr=$('#sceneWrap'),nav=$('#roomNav');
-    function hands(){follow=false}
-    wr.addEventListener('touchstart',hands,{passive:true,capture:true});wr.addEventListener('pointerdown',hands,true);if(nav)nav.addEventListener('click',hands,true);
-    R.off=function(){wr.removeEventListener('touchstart',hands,{capture:true});wr.removeEventListener('pointerdown',hands,true);if(nav)nav.removeEventListener('click',hands,true)};
+    /* камеру отпускает только настоящее листание (палец поехал вбок или нажали стрелку), а не простое касание комнаты */
+    function hands(){follow=false}var hx=null;
+    function hDown(e){var q=e.touches?e.touches[0]:e;hx=q?q.clientX:null}
+    function hMove(e){if(hx==null)return;if(!e.touches&&!e.buttons)return;var q=e.touches?e.touches[0]:e;if(q&&Math.abs(q.clientX-hx)>14)hands()}
+    wr.addEventListener('touchstart',hDown,{passive:true,capture:true});wr.addEventListener('touchmove',hMove,{passive:true,capture:true});wr.addEventListener('pointerdown',hDown,true);wr.addEventListener('pointermove',hMove,true);if(nav)nav.addEventListener('click',hands,true);
+    R.off=function(){wr.removeEventListener('touchstart',hDown,{capture:true});wr.removeEventListener('touchmove',hMove,{capture:true});wr.removeEventListener('pointerdown',hDown,true);wr.removeEventListener('pointermove',hMove,true);if(nav)nav.removeEventListener('click',hands,true)};
     function cam(cx,dt){if(!follow)return;var lo=viewT(VIEWS.length-1),hi=viewT(0);if(Math.abs(hi-lo)<1)return;
       var T=$('.stage').getBoundingClientRect().width/2-(M.e+M.a*cx);T=Math.max(lo,Math.min(hi,T));
       if(camT==null)camT=panStop();camT+=(T-camT)*(1-Math.exp(-dt*3.2));panSet(camT);
