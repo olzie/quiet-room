@@ -1124,7 +1124,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
       q+='<g transform="rotate(4 441 171)">'+F('M432 149H450V171H432Z','var(--pillow)')+F('M434.5 151.5H447.5V168.5H434.5Z','var(--headboard)')
         +F(elFill(441,162,4.6,3.6),'var(--cat)')+F('M436.6 159.6 Q441 157.4 445.4 159.6 L444 158.2 Q442.6 153 441.4 152.6 Q439.4 155 438 158.2 Z','var(--hat)')+'<circle cx="439.4" cy="162" r=".5" fill="var(--cat-ink)"/><circle cx="442.6" cy="162" r=".5" fill="var(--cat-ink)"/>'
         +SK(pl([[432,149],[450,149],[450,171],[432,171]],true,.3,1),1.1)+K(pl([[434.5,151.5],[447.5,151.5],[447.5,168.5],[434.5,168.5]],true,.2,1),.6,'k','opacity=".6"')+'</g>';
-      s+='<g filter="url(#pencil)">'+q+'</g>'+'<g class="hot" data-act="dream" tabindex="0" role="button" aria-label=""><rect x="412" y="178" width="36" height="66" fill="transparent"/><g id="dreamC"><g filter="url(#pencil)">'+dq+'</g></g></g>'})();
+      s+='<g filter="url(#pencil)">'+q+'</g>'+'<g class="hot" data-act="dream" tabindex="0" role="button" aria-label=""><rect x="412" y="178" width="36" height="66" fill="transparent"/><g id="dreamC"><g class="bk" filter="url(#pencil)">'+dq+'</g></g></g>'})();
     /* гирлянда ниже, над зеркалом и дверью, концы на гвоздиках */
     s+='<g filter="url(#pencil)">'+garlandSVG(548,878,98,24)+'</g>';
     w+='<g transform="translate('+DX+' 0)">';
@@ -1144,8 +1144,8 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     w+='</g>';s+='<g filter="url(#pencil)">'+w+'</g>';w='';
     /* настольная лампа: ночью её можно включить и выключить нажатием */
     var LN=THEME==='night',LO=LN&&store.get('deskLamp',false)===true,
-      LP='<g filter="url(#pencil)"><g transform="translate('+DX+' 0)">'+F(elFill(14,301,9,2.6),'var(--ink-soft)','opacity=".6"')+SK('M14 300 L14 270 L28 256',1.2)+'<circle cx="14" cy="270" r="1.6" fill="var(--ink)"/>'
-        +'<path class="dlShade" d="M23 254 L35 252 L42 266 L20 270 Z" fill="var(--lamp)" stroke="none"/>'+SK('M23 254 L35 252 L42 266 L20 270 Z',1.1)+'</g></g>';
+      LP='<path class="dlShade" transform="translate('+DX+' 0)" d="M23 254 L35 252 L42 266 L20 270 Z" fill="var(--lamp)" stroke="none"/><g class="bk" filter="url(#pencil)"><g transform="translate('+DX+' 0)">'+F(elFill(14,301,9,2.6),'var(--ink-soft)','opacity=".6"')+SK('M14 300 L14 270 L28 256',1.2)+'<circle cx="14" cy="270" r="1.6" fill="var(--ink)"/>'
+        +SK('M23 254 L35 252 L42 266 L20 270 Z',1.1)+'</g></g>';
     if(LN)s+='<g class="hot" data-act="desklamp" tabindex="0" role="button" aria-label="" aria-pressed="'+LO+'"><rect x="'+(DX+2)+'" y="244" width="50" height="62" fill="transparent"/><g id="deskLamp" class="'+(LO?'on':'')+'">'
       +'<g class="dlGlow" transform="translate('+DX+' 0)"><circle cx="31" cy="266" r="46" fill="url(#hglowG)" opacity=".5"/><path d="M21 270 L42 266 L62 300 L-2 304 Z" fill="var(--lamp)" opacity=".16"/><ellipse cx="29" cy="301" rx="30" ry="4" fill="var(--lamp)" opacity=".22"/></g>'+LP+'</g></g>';
     else s+=LP;
@@ -1191,10 +1191,10 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     s+='<g filter="url(#pencil)">'+w+'</g>';
     /* зеркало над столиком: днём в нём небо, ночью луна; по нажатию — мысль на сегодня */
     var mx=DX+70,my=204,mi='';
-    mi+=F(elFill(mx,my,31,31),'var(--wall-l)')+F(elFill(mx,my,25.5,25.5),THEME==='night'?'#0c1530':'var(--sky1)');
-    if(THEME==='night')mi+='<circle cx="'+(mx+8.5)+'" cy="'+(my-9.5)+'" r="6" fill="var(--moon)" opacity=".85"/>';
-    mi+=SK(el(mx,my,31,31,.5),1.3)+K(el(mx,my,25.5,25.5,.4,1),.8,'k','opacity=".6"')+K('M'+(mx-17)+' '+(my-5)+' L'+(mx-4)+' '+(my-17)+' M'+(mx-12)+' '+(my+11)+' L'+(mx+5)+' '+(my-7),.8,'k','opacity=".4"');
-    s+='<g class="hot" data-act="mirror" tabindex="0" role="button" aria-label=""><rect x="'+(mx-36)+'" y="'+(my-36)+'" width="72" height="72" fill="transparent"/><g filter="url(#pencil)">'+mi+'</g></g>';
+    mi+=F(elFill(mx,my,35,35),'var(--wall-l)')+F(elFill(mx,my,29,29),THEME==='night'?'#0c1530':'var(--sky1)');
+    if(THEME==='night')mi+='<circle cx="'+(mx+9.5)+'" cy="'+(my-11)+'" r="6.8" fill="var(--moon)" opacity=".85"/>';
+    mi+=SK(el(mx,my,35,35,.5),1.3)+K(el(mx,my,29,29,.4,1),.8,'k','opacity=".6"')+K('M'+(mx-19)+' '+(my-6)+' L'+(mx-5)+' '+(my-19)+' M'+(mx-14)+' '+(my+12)+' L'+(mx+6)+' '+(my-8),.8,'k','opacity=".4"');
+    s+='<g class="hot" data-act="mirror" tabindex="0" role="button" aria-label=""><rect x="'+(mx-40)+'" y="'+(my-40)+'" width="80" height="80" fill="transparent"/><g class="bk" filter="url(#pencil)">'+mi+'</g></g>';
     return s}
   /* миски, лежанка, клубок и мышка — на полу перед стеной */
   function roomFloorSVG(){var fed=store.get('fedDay','')===today(),s='';
@@ -2114,7 +2114,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
   function bakeRoom(){var sv=$('#scene');if(!sv||!window.XMLSerializer||!sv.getScreenCTM)return;var gen=++bakeGen;bakeKeep=[];
     var NS='http://www.w3.org/2000/svg',k=sv.getBoundingClientRect().width/ROOMW;if(!(k>0))return;
     var S=Math.min(3,window.devicePixelRatio||1)*k,root=sv.getScreenCTM();if(!root)return;var rinv=root.inverse();
-    var gs=[].slice.call(sv.querySelectorAll('g[filter="url(#pencil)"]')).filter(function(g){return !g.closest('.hot,[data-act],#sceneCat,.hint')&&!g.querySelector('[id],[data-act],.hint')&&!/--sky|--sun/.test(g.innerHTML)});
+    var gs=[].slice.call(sv.querySelectorAll('g[filter="url(#pencil)"]')).filter(function(g){return (g.classList.contains('bk')||!g.closest('.hot,[data-act],#sceneCat,.hint'))&&!g.querySelector('[id],[data-act],.hint')&&!/--sky|--sun/.test(g.innerHTML)});
     var PROPS=['fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','stroke-linecap','stroke-linejoin','stroke-dasharray','fill-rule'];
     function urlFix(v){return v.replace(/url\(\s*["']?[^#"')]*#([^"')]+)["']?\s*\)/g,'url(#$1)')}
     function inline(src,dst){var cs=getComputedStyle(src);PROPS.forEach(function(p){var v=cs.getPropertyValue(p);if(v)dst.setAttribute(p,urlFix(v))});dst.removeAttribute('class');dst.removeAttribute('style');
