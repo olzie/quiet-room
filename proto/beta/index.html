@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Quiet Room">
-<style>html{box-sizing:border-box;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#120f22}html[data-theme=night]{background:linear-gradient(#120f22,#120f22) top/100% env(safe-area-inset-top,0px) no-repeat,#151225}html[data-theme=dawn]{background:linear-gradient(#efe6f4,#efe6f4) top/100% env(safe-area-inset-top,0px) no-repeat,#ede4f2}html[data-theme=day]{background:linear-gradient(#f8f0e3,#f8f0e3) top/100% env(safe-area-inset-top,0px) no-repeat,#f6eee1}html[data-theme=sunset]{background:linear-gradient(#f6e4dc,#f6e4dc) top/100% env(safe-area-inset-top,0px) no-repeat,#f4e2db}@supports (height:100lvh){@media (display-mode:standalone){html{height:100lvh!important}}}*,*::before,*::after{box-sizing:inherit}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{box-sizing:border-box;height:100%;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:#120f22}html[data-theme=night]{background:linear-gradient(#120f22,#120f22) top/100% env(safe-area-inset-top,0px) no-repeat,#151225}html[data-theme=dawn]{background:linear-gradient(#efe6f4,#efe6f4) top/100% env(safe-area-inset-top,0px) no-repeat,#ede4f2}html[data-theme=day]{background:linear-gradient(#f8f0e3,#f8f0e3) top/100% env(safe-area-inset-top,0px) no-repeat,#f6eee1}html[data-theme=sunset]{background:linear-gradient(#f6e4dc,#f6e4dc) top/100% env(safe-area-inset-top,0px) no-repeat,#f4e2db}@supports (height:100lvh){@media (display-mode:standalone){html{height:100lvh!important}#splash{bottom:auto!important;height:100lvh}}}*,*::before,*::after{box-sizing:inherit}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Quiet Room · beta</title>
 <meta name="robots" content="noindex">
 <!-- шрифты лежат рядом с игрой: без запроса к Google, быстрее первый кадр и работает офлайн -->
@@ -1104,6 +1104,26 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     return s+'</g>'}
   /* стена справа от кровати: гирлянда, столик с зеркалом, вешалка, дверь, растение, встроенный шкаф */
   function roomWallSVG(){var s='',w='',TB=14-SE,DX=526,D0=724,D1=804,DT=150;
+    /* над правым краем изголовья: полочка с растением и фото Пирожка, под ней ловец снов */
+    (function(){var G='#86b08c',GD='#5f9169',q='';seed=131;
+      /* ловец снов: нитка от полки, обруч с паутинкой, три пёрышка */
+      q+=K('M430 176 L430 190',.8)+'<circle cx="430" cy="201" r="11" fill="none" stroke="var(--table)" stroke-width="2.6"/>'+K(el(430,201,11,11,.3,1,22),.9);
+      var web='';for(var i=0;i<8;i++){var a0=i*Math.PI/4,a1=(i+3)*Math.PI/4;web+='M'+f(430+Math.cos(a0)*9.6)+' '+f(201+Math.sin(a0)*9.6)+' L'+f(430+Math.cos(a1)*9.6)+' '+f(201+Math.sin(a1)*9.6)}
+      q+=K(web,.5,'k','opacity=".6"')+'<circle cx="430" cy="201" r="1.4" fill="var(--blossom)"/>';
+      [[422,209,222,'var(--blossom)'],[430,212,229,'#b9a8e0'],[438,209,222,'#fbf6ea']].forEach(function(b){var x=b[0],y0=b[1],y1=b[2];
+        q+=K('M'+x+' '+y0+' L'+x+' '+y1,.6)+'<circle cx="'+x+'" cy="'+(y1+1)+'" r="1.1" fill="var(--lamp)"/>'
+          +F('M'+x+' '+(y1+2)+' Q'+(x-3.4)+' '+(y1+7)+' '+x+' '+(y1+13)+' Q'+(x+3.4)+' '+(y1+7)+' '+x+' '+(y1+2)+'Z',b[3],'opacity=".9"')+K('M'+x+' '+(y1+2)+' Q'+(x-3.4)+' '+(y1+7)+' '+x+' '+(y1+13)+' Q'+(x+3.4)+' '+(y1+7)+' '+x+' '+(y1+2)+' M'+x+' '+(y1+3)+' L'+x+' '+(y1+12),.6)});
+      /* полка и кронштейны */
+      q+=F('M402 171H458V176H402Z','var(--table)')+SK(pl([[402,171],[458,171],[458,176],[402,176]],true,.3,1),1.1)+K('M410 176 L410 183 L416 176 M450 176 L450 183 L444 176',.9);
+      /* растение: горшок и плети, одна свисает с края полки */
+      q+='<path d="M414 160 Q406 162 404 172 Q402 184 406 194 M416 158 Q412 150 406 148 M419 157 Q421 148 427 146 M417 158 Q417 150 416 144" fill="none" stroke="'+GD+'" stroke-width="1.1" stroke-linecap="round"/>';
+      [[405,168,-30],[403,178,10],[404,187,-20],[407,195,25],[408,150,-40],[405,147,20],[424,148,40],[428,145,-10],[416,143,0],[411,155,-50],[422,153,50]].forEach(function(l){q+='<ellipse cx="'+l[0]+'" cy="'+l[1]+'" rx="2.6" ry="1.5" transform="rotate('+l[2]+' '+l[0]+' '+l[1]+')" fill="'+G+'"/>'});
+      q+=F('M410 159 L424 159 L422 171 L412 171 Z','#d99a73')+SK(pl([[410,159],[424,159],[422,171],[412,171]],true,.3,1),1)+K('M410.5 162 L423.5 162',.7,'k','opacity=".6"');
+      /* рамка с фото стоит, чуть отклонившись */
+      q+='<g transform="rotate(4 441 171)">'+F('M432 149H450V171H432Z','#fbf3e3')+F('M434.5 151.5H447.5V168.5H434.5Z','#cdd9ea')
+        +F(elFill(441,162,4.6,3.6),'var(--cat)')+F('M436.6 159.6 Q441 157.4 445.4 159.6 L444 158.2 Q442.6 153 441.4 152.6 Q439.4 155 438 158.2 Z','var(--hat)')+'<circle cx="439.4" cy="162" r=".5" fill="var(--cat-ink)"/><circle cx="442.6" cy="162" r=".5" fill="var(--cat-ink)"/>'
+        +SK(pl([[432,149],[450,149],[450,171],[432,171]],true,.3,1),1.1)+K(pl([[434.5,151.5],[447.5,151.5],[447.5,168.5],[434.5,168.5]],true,.2,1),.6,'k','opacity=".6"')+'</g>';
+      s+='<g filter="url(#pencil)">'+q+'</g>'})();
     /* гирлянда ниже, над зеркалом и дверью, концы на гвоздиках */
     s+='<g filter="url(#pencil)">'+garlandSVG(548,878,98,24)+'</g>';
     w+='<g transform="translate('+DX+' 0)">';
@@ -1120,6 +1140,16 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     w+=box([[-6,320],[-1,320],[-1,407],[-6,407]],'var(--table)')+box([[116,320],[121,320],[121,407],[116,407]],'var(--table)')+SK(ln(-6,320,-6,407,.3,1)+ln(-1,320,-1,407,.3,1)+ln(116,320,116,407,.3,1)+ln(121,320,121,407,.3,1)+ln(-6,407,-1,407,.2,1)+ln(116,407,121,407,.2,1),1);
     /* книги */
     [['#8fa8d6',90,295,27],['#c9a3c8',93,289,22],['#a6c7b0',90,283,25]].forEach(function(b){w+=F('M'+b[1]+' '+b[2]+'h'+b[3]+'v6h-'+b[3]+'Z',b[0],'opacity=".85"')+K(pl([[b[1],b[2]],[b[1]+b[3],b[2]],[b[1]+b[3],b[2]+6],[b[1],b[2]+6]],true,.3,1),.9)});
+    w+='</g>';s+='<g filter="url(#pencil)">'+w+'</g>';w='';
+    /* настольная лампа: ночью её можно включить и выключить нажатием */
+    var LN=THEME==='night',LO=LN&&store.get('deskLamp',false)===true,
+      LP='<g filter="url(#pencil)"><g transform="translate('+DX+' 0)">'+F(elFill(14,301,9,2.6),'var(--ink-soft)','opacity=".6"')+SK('M14 300 L14 270 L28 256',1.2)+'<circle cx="14" cy="270" r="1.6" fill="var(--ink)"/>'
+        +'<path class="dlShade" d="M23 254 L35 252 L42 266 L20 270 Z" fill="var(--lamp)" stroke="none"/>'+SK('M23 254 L35 252 L42 266 L20 270 Z',1.1)+'</g></g>';
+    if(LN)s+='<g class="hot" data-act="desklamp" tabindex="0" role="button" aria-label="" aria-pressed="'+LO+'"><rect x="'+(DX+2)+'" y="244" width="50" height="62" fill="transparent"/><g id="deskLamp" class="'+(LO?'on':'')+'">'
+      +'<g class="dlGlow" transform="translate('+DX+' 0)"><circle cx="31" cy="266" r="46" fill="url(#hglowG)" opacity=".5"/><path d="M21 270 L42 266 L62 300 L-2 304 Z" fill="var(--lamp)" opacity=".16"/><ellipse cx="29" cy="301" rx="30" ry="4" fill="var(--lamp)" opacity=".22"/></g>'+LP+'</g></g>';
+    else s+=LP;
+    /* стул поверх лампы и её света: спинка заслоняет свет */
+    w+='<g transform="translate('+DX+' 0)">';
     /* стул стоит спинкой к нам, чуть вполоборота по общей перспективе: ближе всего спинка и задние ножки, за ними сиденье и передние ножки */
     w+=box([[51,356],[54,356],[54,407],[51,407]],'var(--table)',.14)+box([[89,348],[92,348],[92,407],[89,407]],'var(--table)',.14)+K(ln(51,358,51,407,.3,1)+ln(54,358,54,407,.3,1)+ln(89,350,89,407,.3,1)+ln(92,350,92,407,.3,1),.8,'k','opacity=".7"');
     /* сиденье: мягкий верх, боковая и ближняя кромки */
@@ -1137,13 +1167,6 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     w+=box([[36,332],[40,332],[40,417],[36,417]],'var(--table)')+box([[78,332],[82,332],[82,417],[78,417]],'var(--table)');
     w+=SK('M36 417 L36 300 Q36 290 46 290 L72 290 Q82 290 82 300 L82 417 M40 417 L40 332 L78 332 L78 417 M36 417 L40 417 M78 417 L82 417',1.1);
     w+='</g>';s+='<g filter="url(#pencil)">'+w+'</g>';w='';
-    /* настольная лампа: ночью её можно включить и выключить нажатием */
-    var LN=THEME==='night',LO=LN&&store.get('deskLamp',false)===true,
-      LP='<g filter="url(#pencil)"><g transform="translate('+DX+' 0)">'+F(elFill(14,301,9,2.6),'var(--ink-soft)','opacity=".6"')+SK('M14 300 L14 270 L28 256',1.2)+'<circle cx="14" cy="270" r="1.6" fill="var(--ink)"/>'
-        +'<path class="dlShade" d="M23 254 L35 252 L42 266 L20 270 Z" fill="var(--lamp)" stroke="none"/>'+SK('M23 254 L35 252 L42 266 L20 270 Z',1.1)+'</g></g>';
-    if(LN)s+='<g class="hot" data-act="desklamp" tabindex="0" role="button" aria-label="" aria-pressed="'+LO+'"><rect x="'+(DX+2)+'" y="244" width="50" height="62" fill="transparent"/><g id="deskLamp" class="'+(LO?'on':'')+'">'
-      +'<g class="dlGlow" transform="translate('+DX+' 0)"><circle cx="31" cy="266" r="46" fill="url(#hglowG)" opacity=".5"/><path d="M21 270 L42 266 L62 300 L-2 304 Z" fill="var(--lamp)" opacity=".16"/><ellipse cx="29" cy="301" rx="30" ry="4" fill="var(--lamp)" opacity=".22"/></g>'+LP+'</g></g>';
-    else s+=LP;
     /* вешалка на стене: планка с тремя крючками; шарф перекинут через первый, сумка висит ручками на третьем */
     w+='<g transform="translate(588 4)">'+F('M76 164H116V171H76Z','var(--table)')+SK(pl([[76,164],[116,164],[116,171],[76,171]],true,.3,1),1.1);
     w+=F('M85 174 Q89 200 88 224 L94 224 Q94 198 91 174Z','var(--blossom)','opacity=".6"')+K('M85 174 Q89 200 88 224 L94 224 Q94 198 91 174',.9)+K('M89 224 l-.5 5 M91.5 224 l0 5 M93.5 224 l.5 5',.8);
