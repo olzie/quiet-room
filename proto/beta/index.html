@@ -184,7 +184,7 @@ html.thfade .sheet,html.thfade .sheet *{transition:background-color .5s,color .5
 @keyframes zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.85}100%{opacity:0;transform:translate(-8px,-20px)}}
 #sceneCat .hat{transform-box:fill-box;transform-origin:30% 95%;transition:transform 1.2s ease}
 #sceneCat.catSleep .hat{transform:rotate(-9deg)}#sceneCat.catSleep .hat.hood{transform:none}.twitch .hat.hood{animation:none}
-.hatpick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.hatpick button{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--text) 5%,transparent);padding:4px;cursor:pointer;display:grid;place-items:center}.hatpick button.on{border-color:var(--lamp);box-shadow:0 0 0 2px color-mix(in srgb,var(--lamp) 35%,transparent)}.hatpick svg{width:100%;height:100%;display:block;overflow:visible}
+.hatpick{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.hatpick button{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--line);background:radial-gradient(circle at 50% 54%,rgba(255,244,214,.34) 0,rgba(255,244,214,.14) 42%,rgba(255,244,214,0) 70%),color-mix(in srgb,var(--text) 5%,transparent);padding:4px;cursor:pointer;display:grid;place-items:center}.hatpick button.on{border-color:var(--lamp);box-shadow:0 0 0 2px color-mix(in srgb,var(--lamp) 35%,transparent)}.hatpick svg{width:100%;height:100%;display:block;overflow:visible}
 .floaty{position:absolute;left:0;top:0;color:#f7d7b1;text-shadow:0 0 4px rgba(255,226,190,.95),0 0 12px rgba(240,180,120,.75),0 0 22px rgba(229,170,123,.45);filter:drop-shadow(0 0 5px rgba(246,200,150,.55));will-change:transform,opacity;pointer-events:none;line-height:1;animation:floatyPop 1.6s ease-out forwards}
 @keyframes floatyPop{0%{opacity:0;transform:translate(-50%,-20%) scale(.5)}25%{opacity:.95;transform:translate(-50%,-70%) scale(1.15)}80%{opacity:.8}100%{opacity:0;transform:translate(calc(-50% + var(--drift)),-100px) scale(.83)}}
 .purr{position:absolute;font-family:var(--display);font-weight:700;color:var(--cat-belly);font-size:.95rem;pointer-events:none;animation:float 2.2s ease-out forwards}
@@ -1086,7 +1086,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     s+=K('M'+pt(side(0,hang))+' Q'+pt(side(.3,hang+.08))+' '+pt(side(.55,hang))+' Q'+pt(side(.8,hang-.06))+' '+pt(side(1,hang+.04))+' M'+pt(foot(0,hang+.02))+' Q'+pt(foot(.25,hang+.1))+' '+pt(foot(.5,hang+.02))+' Q'+pt(foot(.75,hang-.06))+' '+pt(foot(1,hang+.04)),1,'k','opacity=".8"');
     s+=SK('M'+pt(top(.3,0))+' L'+pt(top(.3,1))+' M'+pt(top(.42,0))+' L'+pt(top(.42,1)),1)+SK('M'+pt(top(u0,0))+' L'+pt(top(u0,1))+' L'+pt(side(u0,.78))+' L'+pt(side(u1,.82))+' L'+pt(top(u1,1))+' L'+pt(top(u1,0)),1.1)+K(dd,.8);
     /* складки */
-    s+=K('M'+pt(top(.5,.2))+' Q'+pt(top(.56,.45))+' '+pt(top(.52,.7))+' M'+pt(top(.6,.1))+' Q'+pt(top(.63,.3))+' '+pt(top(.6,.5))+' M'+pt(foot(.3,.1))+' Q'+pt(foot(.33,.3))+' '+pt(foot(.3,.5)),.8,'k','opacity=".5"');
+    s+=K('M'+pt(top(.5,.2))+' Q'+pt(top(.56,.45))+' '+pt(top(.52,.7))+' M'+pt(top(.6,.1))+' Q'+pt(top(.63,.3))+' '+pt(top(.6,.5)),.8,'k','opacity=".5"');
     /* подушки: стоят у изголовья, чуть навалившись на него */
     function pil(v0,v1,col){var bl=top(.24,v0),br=top(.24,v1),tl=[mx(A1,B1,v0)[0]+3,T0-30],tr=[mx(A1,B1,v1)[0]-1,T0-31];
       var d='M'+pt(bl)+' Q'+f((bl[0]+tl[0])/2-5)+' '+f((bl[1]+tl[1])/2)+' '+pt(tl)+' Q'+f((tl[0]+tr[0])/2)+' '+f(tl[1]-5)+' '+pt(tr)+' Q'+f((tr[0]+br[0])/2+5)+' '+f((tr[1]+br[1])/2)+' '+pt(br)+' Q'+f((bl[0]+br[0])/2)+' '+f(bl[1]+4)+' '+pt(bl)+'Z';
@@ -1100,13 +1100,29 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     /* гирлянда ниже, над зеркалом и дверью, концы на гвоздиках */
     s+='<g filter="url(#pencil)">'+garlandSVG(548,878,98,24)+'</g>';
     w+='<g transform="translate('+DX+' 0)">';
-    w+=F('M0 300H128V308H0Z','var(--table)')+SK(pl([[0,300],[128,300],[128,308],[0,308]],true,.4,1),1.2)+SK(ln(6,308,6,392,.4)+ln(122,308,122,392,.4),1.1);
-    w+=F(elFill(18,299,9,2.4),'var(--ink-soft)','opacity=".6"')+SK('M18 298 L18 268 L32 254',1.2)+'<circle cx="18" cy="268" r="1.6" fill="var(--ink)"/>';
-    w+=F('M27 252 L39 250 L46 264 L24 268 Z','var(--lamp)','opacity=".6"')+SK('M27 252 L39 250 L46 264 L24 268 Z',1.1);
-    [['#8fa8d6',96,294,26],['#c9a3c8',98,288,22],['#a6c7b0',95,282,24]].forEach(function(b){w+=F('M'+b[1]+' '+b[2]+'h'+b[3]+'v6h-'+b[3]+'Z',b[0],'opacity=".85"')+K(pl([[b[1],b[2]],[b[1]+b[3],b[2]],[b[1]+b[3],b[2]+6],[b[1],b[2]+6]],true,.3,1),.9)});
-    w+=F('M48 284 Q48 278 54 278 L84 278 Q90 278 90 284 L90 326 L48 326Z','var(--table)')+SK('M48 326 L48 284 Q48 278 54 278 L84 278 Q90 278 90 284 L90 326',1.2);
-    w+=K(ln(54,294,84,294,.3,1)+ln(54,308,84,308,.3,1),.8,'k','opacity=".6"');
-    w+=F('M44 326H94V334H44Z','var(--table)')+SK(pl([[44,326],[94,326],[94,334],[44,334]],true,.3,1),1.1)+SK(ln(48,334,46,400,.4)+ln(90,334,92,400,.4),1.1);
+    /* письменный стол у стены: столешница видна сверху, под ней царга с двумя ящиками; стул задвинут */
+    function box(pts,fill,sh){var d='M'+pts.map(function(q){return q[0]+' '+q[1]}).join(' L')+' Z';return F(d,fill)+(sh?'<path d="'+d+'" fill="#000" opacity="'+sh+'"/>':'')}
+    w+='<path d="M-12 409 L124 409 L140 394 L10 394 Z" fill="#000" opacity=".14"/>';
+    /* задние ножки */
+    w+=box([[8,318],[12,318],[12,392],[8,392]],'var(--table)',.12)+box([[130,308],[134,308],[134,392],[130,392]],'var(--table)',.12)+K(ln(8,320,8,392,.3,1)+ln(12,320,12,392,.3,1)+ln(134,310,134,392,.3,1),.9,'k','opacity=".8"');
+    /* столешница, царга спереди и сбоку */
+    w+=box([[6,296],[134,296],[121,306],[-7,306]],'var(--table)')+box([[-7,306],[121,306],[121,320],[-7,320]],'var(--table)',.07)+box([[121,306],[134,296],[134,310],[121,320]],'var(--table)',.16);
+    w+=SK(pl([[6,296],[134,296],[134,310],[121,320],[-7,320],[-7,306]],true,.3,1)+ln(-7,306,121,306,.3,1)+ln(121,306,134,296,.3,1)+ln(121,306,121,320,.3,1),1.2);
+    w+=K(pl([[-2,309],[55,309],[55,317],[-2,317]],true,.3,1)+pl([[59,309],[116,309],[116,317],[59,317]],true,.3,1),.8,'k','opacity=".6"')+'<circle cx="26" cy="313" r="1.5" fill="var(--ink)"/><circle cx="88" cy="313" r="1.5" fill="var(--ink)"/>';
+    /* передние ножки */
+    w+=box([[-6,320],[-1,320],[-1,407],[-6,407]],'var(--table)')+box([[116,320],[121,320],[121,407],[116,407]],'var(--table)')+SK(ln(-6,320,-6,407,.3,1)+ln(-1,320,-1,407,.3,1)+ln(116,320,116,407,.3,1)+ln(121,320,121,407,.3,1)+ln(-6,407,-1,407,.2,1)+ln(116,407,121,407,.2,1),1);
+    /* лампа */
+    w+=F(elFill(14,301,9,2.6),'var(--ink-soft)','opacity=".6"')+SK('M14 300 L14 270 L28 256',1.2)+'<circle cx="14" cy="270" r="1.6" fill="var(--ink)"/>';
+    w+=F('M23 254 L35 252 L42 266 L20 270 Z','var(--lamp)','opacity=".6"')+SK('M23 254 L35 252 L42 266 L20 270 Z',1.1);
+    /* книги */
+    [['#8fa8d6',90,295,27],['#c9a3c8',93,289,22],['#a6c7b0',90,283,25]].forEach(function(b){w+=F('M'+b[1]+' '+b[2]+'h'+b[3]+'v6h-'+b[3]+'Z',b[0],'opacity=".85"')+K(pl([[b[1],b[2]],[b[1]+b[3],b[2]],[b[1]+b[3],b[2]+6],[b[1],b[2]+6]],true,.3,1),.9)});
+    /* стул: спинка с перекладинами, мягкое сиденье, ножки на полу ближе к нам */
+    w+=K(ln(42,340,42,411,.3,1)+ln(76,340,76,411,.3,1),1,'k','opacity=".7"');
+    w+=box([[38,292],[80,292],[80,332],[38,332]],'var(--table)',.06)+K(ln(47,294,47,330,.3,1)+ln(59,294,59,330,.3,1)+ln(71,294,71,330,.3,1),.9,'k','opacity=".6"');
+    var RL='M38 292 Q38 281 49 281 L69 281 Q80 281 80 292 L80 293 L38 293 Z';
+    w+=F(RL,'var(--table)')+SK(RL,1.1)+SK(ln(38,293,38,331,.3,1)+ln(80,293,80,331,.3,1),1.1);
+    w+=F('M35 331 Q59 325 83 331 L83 333 L35 333Z','var(--blanket2)')+K('M35 331 Q59 325 83 331',1)+box([[33,332],[85,332],[85,340],[33,340]],'var(--table)',.05)+SK(pl([[33,332],[85,332],[85,340],[33,340]],true,.3,1),1.1);
+    w+=box([[35,340],[39,340],[39,417],[35,417]],'var(--table)')+box([[79,340],[83,340],[83,417],[79,417]],'var(--table)')+SK(ln(35,340,35,417,.3,1)+ln(39,340,39,417,.3,1)+ln(79,340,79,417,.3,1)+ln(83,340,83,417,.3,1),1);
     w+='</g>';s+='<g filter="url(#pencil)">'+w+'</g>';w='';
     /* вешалка на стене: планка с тремя крючками; шарф перекинут через первый, сумка висит ручками на третьем */
     w+='<g transform="translate(588 4)">'+F('M76 164H116V171H76Z','var(--table)')+SK(pl([[76,164],[116,164],[116,171],[76,171]],true,.3,1),1.1);
