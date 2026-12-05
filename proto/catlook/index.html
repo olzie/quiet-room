@@ -2338,9 +2338,9 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     return s+'</g>'}
   /* нынешний Пирожок без шляпы; tw — с точечными правками: глаза с бликом, передние лапы с формой */
   function catBareSVG(id,tw){var c=catSVG(id),i=c.indexOf('<g class="hat"');if(i>0)c=c.slice(0,i);seed=240;
-    /* ушки очень маленькие, мягкие, близко посаженные */
-    var EL='M70 87 Q68 68 79 68.5 Q89 70 92 81 Z',ER='M130 87 Q132 68 121 68.5 Q111 70 108 81 Z',P='#e9a9a0',
-      ears=F(EL,'var(--cat)')+F(ER,'var(--cat)')+F('M74 84 Q73 73 79.5 73.5 Q85.5 75 87 81 Z',P,'opacity=".8"')+F('M126 84 Q127 73 120.5 73.5 Q114.5 75 113 81 Z',P,'opacity=".8"')+SK(EL.replace(' Z',''),1.4,'kc')+SK(ER.replace(' Z',''),1.4,'kc');
+    /* уши крупные, острые, широко расставленные */
+    var EL='M55 106 Q46 78 48 52 Q72 61 93 80 Z',ER='M145 106 Q154 78 152 52 Q128 61 107 80 Z',P='#e9a9a0',
+      ears=F(EL,'var(--cat)')+F(ER,'var(--cat)')+F('M60 97 Q54 78 55 63 Q70 70 82 82 Z',P,'opacity=".8"')+F('M140 97 Q146 78 145 63 Q130 70 118 82 Z',P,'opacity=".8"')+SK(EL.replace(' Z',''),1.4,'kc')+SK(ER.replace(' Z',''),1.4,'kc')+K('M62 92 l5 -9 M66 96 l6 -8 M138 92 l-5 -9 M134 96 l-6 -8',.7,'kd','opacity=".7"');
     if(tw){
       c=c.replace('<circle cx="82" cy="114" r="3.8" fill="var(--cat-ink)"/><circle cx="118" cy="114" r="3.8" fill="var(--cat-ink)"/><circle cx="83.3" cy="112.7" r="1" fill="var(--cat-belly)"/><circle cx="119.3" cy="112.7" r="1" fill="var(--cat-belly)"/>',
         '<circle cx="82" cy="114" r="5" fill="var(--cat-ink)"/><circle cx="118" cy="114" r="5" fill="var(--cat-ink)"/><circle cx="80.4" cy="112.2" r="1.7" fill="#fff"/><circle cx="116.4" cy="112.2" r="1.7" fill="#fff"/><circle cx="83.8" cy="116" r=".8" fill="#fff" opacity=".8"/><circle cx="119.8" cy="116" r=".8" fill="#fff" opacity=".8"/>');
@@ -2350,7 +2350,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     return ears+c}
   (function looks(){var iv=setInterval(function(){if(!document.querySelector('.stage.ready'))return;clearInterval(iv);
     var h='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
-    [['night','#1d1934','#e9e2f6'],['day','#faf1e3','#5b4638']].forEach(function(r){h+='<div style="background:'+r[1]+';padding:14px 8px 10px;border-radius:18px"><svg viewBox="20 50 190 190" style="width:100%;display:block;overflow:visible"><g filter="url(#pencil)">'+catBareSVG('a'+r[0],0)+'</g></svg></div>'});h+='</div>';
+    [['night','#1d1934','#e9e2f6'],['day','#faf1e3','#5b4638']].forEach(function(r){h+='<div style="background:'+r[1]+';padding:14px 8px 10px;border-radius:18px"><svg viewBox="20 40 190 200" style="width:100%;display:block;overflow:visible"><g filter="url(#pencil)">'+catBareSVG('a'+r[0],0)+'</g></svg></div>'});h+='</div>';
     var d=document.createElement('div');d.id='looks';d.style.cssText='position:fixed;inset:0;z-index:999;background:#120f22;overflow:auto;padding:max(16px,env(safe-area-inset-top)) 12px 24px;display:flex;flex-direction:column;gap:12px;justify-content:center';d.innerHTML=h;document.body.appendChild(d)},200)})();
   function rebuild(){catWalkStop();buildScene();addDusk();drawBigArt();drawVase();drawJar();drawLaundry();drawCurtain(curtainT);drawSky();drawClouds();setSceneSleep(catAsleep);applyLang();applySeen();bindActs($('#scene'));themeFix();updSky();if(!$('#ob').hidden)obPlace();bakeLater();setTimeout(function(){viewAnims(false)},60)}
   addDusk();updSky();bakeLater();setTimeout(function(){viewAnims(false)},60);
