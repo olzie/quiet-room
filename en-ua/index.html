@@ -300,21 +300,24 @@ body.relSky .veil.on{opacity:.25;transition:opacity .9s}
 #jStat{flex-direction:column}
 #jStat .mhint{margin:0;line-height:1.35}
 #jarform{padding:4px 4px 2px;box-sizing:border-box}
-.slip{position:absolute;top:3%;left:50%;width:min(78%,220px);height:32px;transform:translateX(-50%);perspective:700px;pointer-events:none;animation:slipIn .2s ease-out,slipOut .34s var(--outAt,.8s) ease-in forwards}
+.slip{position:absolute;top:3%;left:50%;width:min(78%,220px);height:32px;transform:translateX(-50%);pointer-events:none;will-change:transform,opacity;animation:slipIn .2s ease-out,slipOut .34s var(--outAt,.8s) ease-in forwards}
 @keyframes slipIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}}
 @keyframes slipOut{to{opacity:0;transform:translateX(-50%) scale(.2) rotate(var(--tw,160deg))}}
-.slip .grp{position:absolute;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.slip .q{position:absolute;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
-.slip .face{position:absolute;inset:-.6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--c)}
-.slip .back{transform:rotateY(180deg);background:color-mix(in srgb,var(--c) 76%,#2a2147)}
-.slip .backx{transform:rotateX(180deg);background:color-mix(in srgb,var(--c) 76%,#2a2147)}
+.slip .grp{position:absolute}
+.slip .q{position:absolute}
+.slip .face{position:absolute;inset:-.6px;overflow:hidden;background:var(--c)}
+.slip .back,.slip .backx{display:none}
+
 .slip .txt{position:absolute;display:flex;align-items:center;justify-content:center;white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere;overflow:hidden;font-family:var(--display);font-weight:600;font-size:.78rem;color:#2a2147;padding:0 10px;box-sizing:border-box}
 .slip .crease{position:absolute;pointer-events:none;background:linear-gradient(var(--cd,90deg),transparent,rgba(42,33,71,var(--ca,.28)),transparent);transition:opacity .25s ease}
 /* Safari не передаёт прозрачность родителя объёмным слоям — в конце прячем грани явно */
 .slip.out .face,.slip.out .crease{visibility:hidden}
 .slip .crease.done{opacity:0}
-@keyframes fY1{to{transform:rotateY(var(--a)) translateZ(-1px)}}
-@keyframes fX1{to{transform:rotateX(var(--a)) translateZ(-1px)}}
+/* сгиб записки — плоский (2D): половинка сжимается к линии сгиба и раскрывается изнанкой; без 3D Safari не дёргает и не обрезает */
+@keyframes fY1{0%{transform:scaleX(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}50%{transform:scaleX(0);animation-timing-function:cubic-bezier(.1,.4,.4,1)}100%{transform:scaleX(-1)}}
+@keyframes slipCover{0%,49.9%{opacity:0}50%,100%{opacity:1}}
+.slip [style*="animation"]{z-index:2;will-change:transform}.slip [style*="animation"]::after{content:"";position:absolute;inset:-.6px;background:color-mix(in srgb,var(--c) 76%,#2a2147);opacity:0;animation-name:slipCover;animation-duration:inherit;animation-delay:inherit;animation-timing-function:linear;animation-fill-mode:forwards}.slip.out [style*="animation"]::after{visibility:hidden}
+@keyframes fX1{0%{transform:scaleY(1);animation-timing-function:cubic-bezier(.5,0,.9,.6)}50%{transform:scaleY(0);animation-timing-function:cubic-bezier(.1,.4,.4,1)}100%{transform:scaleY(-1)}}
 /* окно «установить на экран Домой» */
 .inst{display:flex;flex-direction:column;gap:10px;width:100%;max-width:360px;margin:2px 0 4px}
 .inst .st{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;padding:8px 12px 8px 8px}
@@ -1877,7 +1880,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
             var mv=(f2==='L'&&cx===1)||(f2==='R'&&cx===0);if(mv){g.style.transformOrigin=f2==='L'?'0 50%':'100% 50%';g.style.setProperty('--a',(f2==='L'?-180:180)+'deg');g.style.animation='fY1 '+DUR+'s '+D2+'s cubic-bezier(.5,0,.3,1) forwards'}
             return g})}
         groups.forEach(function(g){el.appendChild(g)});
-        var cr=document.createElement('div');cr.className='crease';if(f1==='L'||f1==='R'){cr.style.cssText='left:calc(50% - 5px);width:10px;top:0;bottom:0'}else{cr.style.cssText='top:calc(50% - 8px);height:16px;left:0;right:0;filter:blur(1.6px);background:linear-gradient(180deg,transparent 0,rgba(42,33,71,.05) 30%,rgba(42,33,71,.13) 48%,rgba(255,255,255,.16) 56%,rgba(255,255,255,.05) 75%,transparent 100%)';cr.style.setProperty('--cd','180deg');cr.style.setProperty('--ca','.13')}el.appendChild(cr);
+        var cr=document.createElement('div');cr.className='crease';if(f1==='L'||f1==='R'){cr.style.cssText='left:calc(50% - 5px);width:10px;top:0;bottom:0'}else{cr.style.cssText='top:calc(50% - 8px);height:16px;left:0;right:0;background:linear-gradient(180deg,transparent 0,rgba(42,33,71,.05) 30%,rgba(42,33,71,.13) 48%,rgba(255,255,255,.16) 56%,rgba(255,255,255,.05) 75%,transparent 100%)';cr.style.setProperty('--cd','180deg');cr.style.setProperty('--ca','.13')}el.appendChild(cr);
         el._total=(two?D2+DUR+.06:D1+DUR+.08)+.34;
         el._fit=function(){var m=document.createElement('div');m.className='txt';m.style.cssText='position:absolute;visibility:hidden;display:block;width:'+el.offsetWidth+'px;height:auto;padding:0 10px;box-sizing:border-box';m.textContent=text;el.appendChild(m);var hh=Math.ceil(m.getBoundingClientRect().height);m.remove();el.style.height=Math.max(32,hh+14)+'px'};
         setTimeout(function(){cr.classList.add('done')},Math.round((D1+DUR)*1000));
@@ -2245,7 +2248,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     var PARTS=walkerParts(),ORDER=['lf2','lb2','tail','body','lf1','lb1','head'],PIV={lf2:[102,146],lb2:[200,146],lf1:[114,146],lb1:[190,146],tail:[204,112],head:[88,96],body:[130,184]};
     var W=document.createElement('div');W.id='walkerH';W.style.opacity=bed?'0':'1';var EL={};R.W=W;
     ORDER.forEach(function(n){var d=document.createElement('div');d.className='wp';d.style.transformOrigin=(PIV[n][0]/260*100)+'% '+(PIV[n][1]/200*100)+'%';
-      d.innerHTML='<svg viewBox="0 0 260 200" aria-hidden="true"><g filter="url(#pencil)"><rect x="0" y="0" width="260" height="200" fill="none" stroke="none"/>'+PARTS[n]+'</g></svg>';W.appendChild(d);EL[n]=d});
+      /* без карандашного фильтра: на идущем коте его не видно, а Safari пересчитывал его на каждом кадре прыжка, когда кот меняет размер */d.innerHTML='<svg viewBox="0 0 260 200" aria-hidden="true"><g>'+PARTS[n]+'</g></svg>';W.appendChild(d);EL[n]=d});
     pan.appendChild(W);
     var m=sv.getScreenCTM(),PR=pan.getBoundingClientRect();if(!m){catWalkStop();return}
     var M={a:m.a,d:m.d,e:m.e-PR.left,f:m.f-PR.top},U=WS*m.a;W.style.width=(260*U).toFixed(2)+'px';W.style.height=(200*U).toFixed(2)+'px';
