@@ -277,6 +277,11 @@ body.relSky .veil.on{opacity:.25;transition:opacity .9s}
 .mhint{font-size:.75rem;color:var(--ink-soft);margin-top:-4px}
 #jarform .presets{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;justify-content:safe center;max-width:100%;scrollbar-width:none;padding:2px 0;margin:8px 0}
 #jarform .presets::-webkit-scrollbar{display:none}
+/* QA: зоны нажатия не меньше 44px при том же внешнем виде */
+.round:not(.x),.roomnav,.sw{position:relative}.round::after,.roomnav::after{content:"";position:absolute;inset:-5px;border-radius:50%}.sw::after{content:"";position:absolute;inset:-6px -4px;border-radius:50%}
+#card .preset{padding:8px 12px}#tfree{padding:8px 12px;margin:-4px 0}
+/* подсказки-чипы листаются вбок: край мягко тает, чтобы было видно, что там есть ещё */
+#card .presets{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}#card .presets::after{content:"";flex:none;width:24px}
 #jarform .preset{flex:none}
 #jarform .thought-in{min-height:0;height:calc(2 * 1.35em + 20px);line-height:1.35;padding:10px 14px;font-size:16px;overflow-y:auto}
 /* набор текста на телефоне: прячем лишнее, чтобы окно помещалось над клавиатурой */
