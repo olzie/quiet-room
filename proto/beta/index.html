@@ -172,7 +172,7 @@ html.thfade .sheet,html.thfade .sheet *{transition:background-color .5s,color .5
 .status{font-family:var(--display);font-size:.8rem;color:var(--ink-soft)}
 
 .breath{width:220px;height:220px;max-width:100%;display:grid;place-items:center}
-.orb{width:150px;height:150px;position:relative;transform:scale(.62);transition-property:transform;transition-timing-function:ease-in-out;will-change:transform}.orb .ol{position:absolute;inset:0;will-change:transform}
+.orb{width:150px;height:150px;position:relative;transform:scale(.62);transition-property:transform;transition-timing-function:ease-in-out;will-change:transform}.orb .ol{position:absolute;inset:-20%;width:140%;height:140%;will-change:transform}
 .orb svg{width:100%;height:100%;overflow:visible}
 .cl{transition-property:transform;transition-timing-function:ease-in-out}
 .breath-word{font-family:var(--display);font-weight:700;font-size:1.3rem;min-height:1.4em}
@@ -254,6 +254,8 @@ html.thfade .sheet,html.thfade .sheet *{transition:background-color .5s,color .5
 .catbox svg{width:auto!important;max-width:100%;height:min(300px,34dvh)!important;margin:0 auto}
 .jarwob{transform-box:fill-box;transform-origin:50% 100%}
 #jarbox{transform-origin:50% 96%;will-change:transform}
+/* Safari обрезает всё, что выходит за рамку рисунка у анимируемого блока, поэтому поле рисунка с запасом, а лишнее убрано отрицательным отступом */
+#jarbox #bigJar{height:calc(min(280px,22dvh)*250/215);margin-top:calc(min(280px,22dvh)*-35/215)}
 .shaking{animation:jshake .7s ease-in-out}
 @keyframes jshake{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg)}35%{transform:rotate(8deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(4deg)}}
 .jarform{display:flex;flex-direction:column;gap:8px;align-items:center;width:100%;max-height:300px;overflow:hidden;transition:max-height .7s ease,opacity .5s}
@@ -552,7 +554,7 @@ html:not([data-theme=night]){--pet-rim:#efb3a0;--pet-cush:#fbe0d3;--bowl1:#ef9f7
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.2s!important}
 }
 #walkerH{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;pointer-events:none;z-index:3}
-#walkerH .wp{position:absolute;inset:0;will-change:transform}#walkerH svg{display:block;width:100%;height:100%;overflow:visible}
+#walkerH .wp{position:absolute;inset:0;will-change:transform}#walkerH svg{display:block;position:absolute;left:-15.385%;top:-15%;width:130.77%;height:130%;overflow:visible}
 </style>
 
 </head>
@@ -1592,7 +1594,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     if(THEME!=='night'){var sd='M119 75 A44 44 0 1 0 31 75 A44 44 0 1 0 119 75 Z';ring+=F(sd,'var(--sun)','opacity=".95"')+SK(sd,1.4,'k')}else ring+=F(cres,'var(--moon)','opacity=".92"')+SK(cres,1.4,'k');
     ring+=K('M-6 47 Q12 43 26 45 Q36 41 46 46 M-2 53 Q12 51 24 52',1.1);
     /* облака, лучи и искры — отдельные слои поверх луны: двигаются целиком, без перерисовки на каждом кадре, и не обрезаются краем */
-    function lay(inner,attr){return '<svg class="ol" viewBox="0 0 150 150" '+(attr||'')+'>'+inner+'</svg>'}
+    function lay(inner,attr){return '<svg class="ol" viewBox="-30 -30 210 210" '+(attr||'')+'>'+inner+'</svg>'}
     var cl1=lay(F(c1,'var(--panel)')+SK(c1,1.2)+K('M84 64 q-5 -5 0 -8 q6 -1 5 5 M106 62 q4 -5 8 -1 q2 5 -3 5 M136 66 q6 -2 12 0',1),'id="cl1" class="ol cl"').replace('class="ol" ',''),
         cl2=lay(F(c2,'var(--panel)')+SK(c2,1.2)+K('M58 112 q-5 -5 0 -8 q6 -1 5 5 M76 108 q4 -5 8 -1 q2 5 -3 5 M10 114 q8 -3 16 -1',1),'id="cl2" class="ol cl"').replace('class="ol" ',''),extra='',under='';
     function spark(x,y,r,dl){return '<path class="twinkle" d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'Z" fill="var(--ink)" style="animation-delay:'+dl+'s"/>'}
@@ -1600,7 +1602,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     else{var rays='';for(var ri=0;ri<12;ri++){var ra=ri*Math.PI/6,r1=54,r2=ri%2?62:67;rays+=ln(75+Math.cos(ra)*r1,75+Math.sin(ra)*r1,75+Math.cos(ra)*r2,75+Math.sin(ra)*r2,.4,1)}under=lay(SK(rays,1.3,'k'),'id="rays" style="transition:transform 4s ease-in-out,opacity 4s ease-in-out;opacity:.55"')}
     openSheet('<h2 id="sheetTitle">'+T('breathTitle')+'</h2><div class="breath"><div class="orb" id="orb">'+lay('<defs><radialGradient id="og"><stop offset="0" stop-color="#f6d9a8" stop-opacity=".9"/><stop offset=".6" stop-color="#f0b46a" stop-opacity=".5"/><stop offset="1" stop-color="#f0b46a" stop-opacity="0"/></radialGradient></defs><circle cx="'+(THEME==='night'?62:75)+'" cy="75" r="72" fill="url(#og)" opacity=".6"/>')+under+lay(ring)+cl1+cl2+extra+'</div></div><div class="breath-word" id="bw">'+T('settle')+'</div><p id="bcount">'+T('breathIntro')+'</p>',function(){
       var PH=T('phases'),BLN=T('breathLines'),ph=[[PH[0],4,1],[PH[1],4,1],[PH[2],6,.62]],i=-1,t=null,cycles=0,alive=true;
-      function step(){if(!alive)return;i=(i+1)%3;var p=ph[i],o=$('#orb');o.style.transitionDuration=p[1]+'s';o.style.transform='scale('+p[2]+')';var big=p[2]===1,c1=document.getElementById('cl1'),c2=document.getElementById('cl2'),ry=document.getElementById('rays');if(ry){ry.style.transitionDuration=p[1]+'s';ry.style.transform=big?'rotate(20deg) scale(1.12)':'rotate(0deg) scale(.86)';ry.style.opacity=big?1:.45}if(c1&&c2){c1.style.transitionDuration=c2.style.transitionDuration=p[1]+'s';c1.style.transform=big?'translate3d(20%,-2.67%,0)':'translate3d(0,0,0)';c2.style.transform=big?'translate3d(-26.67%,6%,0)':'translate3d(0,0,0)'}$('#bw').textContent=p[0];
+      function step(){if(!alive)return;i=(i+1)%3;var p=ph[i],o=$('#orb');o.style.transitionDuration=p[1]+'s';o.style.transform='scale('+p[2]+')';var big=p[2]===1,c1=document.getElementById('cl1'),c2=document.getElementById('cl2'),ry=document.getElementById('rays');if(ry){ry.style.transitionDuration=p[1]+'s';ry.style.transform=big?'rotate(20deg) scale(1.12)':'rotate(0deg) scale(.86)';ry.style.opacity=big?1:.45}if(c1&&c2){c1.style.transitionDuration=c2.style.transitionDuration=p[1]+'s';c1.style.transform=big?'translate3d(14.29%,-1.9%,0)':'translate3d(0,0,0)';c2.style.transform=big?'translate3d(-19.05%,4.29%,0)':'translate3d(0,0,0)'}$('#bw').textContent=p[0];
         if(i===2){cycles++;setTimeout(function(){if(!alive)return;$('#bcount').textContent=BLN[cycles<3?0:(cycles<6?1:2)];if(cycles>=2)mark('breath')},5500)}
         t=setTimeout(step,p[1]*1000)}
       t=setTimeout(step,1500);
@@ -1748,7 +1750,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     goView(0);
     betaFill();
     var coarse=false;try{coarse=matchMedia('(pointer:coarse)').matches}catch(e){}
-    openSheet('<h2 id="sheetTitle">'+T('jarTitle')+'</h2><p>'+T('jarIntro')+'</p><div class="jarbox" id="jarbox" role="button" tabindex="0" aria-label="'+T('shake')+'"><svg viewBox="-75 -205 150 215" id="bigJar"><defs><filter id="sglow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="jarwob" id="jarWob"><g transform="scale(1.65)" id="bigJarG">'+jarSVG(jarStars,true)+'</g></g></svg></div><div class="status" id="jStat"></div><div class="jarform" id="jarform"><textarea class="thought-in" id="tin" rows="2" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="'+TR('placeholder')+'"></textarea><div class="presets">'+T('presets').map(function(x){return '<button class="preset">'+x+'</button>'}).join('')+'</div><div class="row"><button class="btn" id="tgo">'+T('fold')+'</button></div><button class="linkbtn freebtn" id="tfree"'+(jarStars>0?'':' hidden')+'>✦ '+T('freeBtn')+'</button><div class="freeask" id="tfreeAsk" hidden role="group" aria-labelledby="tfreeQ"><p class="fq" id="tfreeQ">'+T('freeAsk')+'</p><p class="fs">'+T('freeSub')+'</p><div class="fb"><button class="btn ghost" id="tfreeNo">'+T('freeNo')+'</button><button class="btn" id="tfreeYes">'+T('freeYes')+'</button></div></div></div>',function(){
+    openSheet('<h2 id="sheetTitle">'+T('jarTitle')+'</h2><p>'+T('jarIntro')+'</p><div class="jarbox" id="jarbox" role="button" tabindex="0" aria-label="'+T('shake')+'"><svg viewBox="-92 -240 184 250" id="bigJar"><defs><filter id="sglow" x="-300%" y="-300%" width="700%" height="700%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g class="jarwob" id="jarWob"><g transform="scale(1.65)" id="bigJarG">'+jarSVG(jarStars,true)+'</g></g></svg></div><div class="status" id="jStat"></div><div class="jarform" id="jarform"><textarea class="thought-in" id="tin" rows="2" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="'+TR('placeholder')+'"></textarea><div class="presets">'+T('presets').map(function(x){return '<button class="preset">'+x+'</button>'}).join('')+'</div><div class="row"><button class="btn" id="tgo">'+T('fold')+'</button></div><button class="linkbtn freebtn" id="tfree"'+(jarStars>0?'':' hidden')+'>✦ '+T('freeBtn')+'</button><div class="freeask" id="tfreeAsk" hidden role="group" aria-labelledby="tfreeQ"><p class="fq" id="tfreeQ">'+T('freeAsk')+'</p><p class="fs">'+T('freeSub')+'</p><div class="fb"><button class="btn ghost" id="tfreeNo">'+T('freeNo')+'</button><button class="btn" id="tfreeYes">'+T('freeYes')+'</button></div></div></div>',function(){
       var relCleanup=null,tinBlurAt=0,busy=false,releasing=false,shakes=0,dim=1,lastShake=0,alive=true,RX=/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/;
       /* Safari иногда не стирает след от движущихся звёздочек — один раз перерисовываем банку целиком */
       function repaint(){var sv=$('#bigJar');if(!sv)return;sv.style.opacity='.999';requestAnimationFrame(function(){requestAnimationFrame(function(){sv.style.opacity=''})})}
@@ -2240,7 +2242,7 @@ noteTheme(THEME);document.documentElement.setAttribute('data-theme',THEME);
     var PARTS=walkerParts(),ORDER=['lf2','lb2','tail','body','lf1','lb1','head'],PIV={lf2:[102,146],lb2:[200,146],lf1:[114,146],lb1:[190,146],tail:[204,112],head:[88,96],body:[130,184]};
     var W=document.createElement('div');W.id='walkerH';W.style.opacity=bed?'0':'1';var EL={};R.W=W;
     ORDER.forEach(function(n){var d=document.createElement('div');d.className='wp';d.style.transformOrigin=(PIV[n][0]/260*100)+'% '+(PIV[n][1]/200*100)+'%';
-      /* без карандашного фильтра: на идущем коте его не видно, а Safari пересчитывал его на каждом кадре прыжка, когда кот меняет размер */d.innerHTML='<svg viewBox="0 0 260 200" aria-hidden="true"><g>'+PARTS[n]+'</g></svg>';W.appendChild(d);EL[n]=d});
+      /* без карандашного фильтра: на идущем коте его не видно, а Safari пересчитывал его на каждом кадре прыжка, когда кот меняет размер */d.innerHTML='<svg viewBox="-40 -30 340 260" aria-hidden="true"><g>'+PARTS[n]+'</g></svg>';W.appendChild(d);EL[n]=d});
     pan.appendChild(W);
     var m=sv.getScreenCTM(),PR=pan.getBoundingClientRect();if(!m){catWalkStop();return}
     var M={a:m.a,d:m.d,e:m.e-PR.left,f:m.f-PR.top},U=WS*m.a;W.style.width=(260*U).toFixed(2)+'px';W.style.height=(200*U).toFixed(2)+'px';
